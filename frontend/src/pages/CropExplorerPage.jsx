@@ -318,11 +318,6 @@ export default function CropExplorerPage() {
               <Sprout className="w-6 h-6 sm:w-7 sm:h-7 text-[#238636]" />
               {lang === 'ta' ? 'பயிர் வழிகாட்டி' : 'Crop Explorer'}
             </h1>
-            <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5 sm:mt-1 font-medium">
-              {lang === 'ta'
-                ? `${selectedDistrict} மாவட்டத்திற்கான உகந்த பயிர் பரிந்துரைகள்`
-                : `Optimal crop recommendations for ${selectedDistrict} district`}
-            </p>
           </div>
 
           {/* District Selector Dropdown */}
@@ -846,12 +841,6 @@ export default function CropExplorerPage() {
 
             {/* Modal Body */}
             <div className="p-4 sm:p-5 space-y-3 sm:space-y-4">
-              <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                {lang === 'ta'
-                  ? 'சாகுபடியைத் தொடங்குவதற்கு முன், உங்கள் நிலப்பரப்பு (ஏக்கர்) மற்றும் மண் வகையை உறுதிப்படுத்தவும். இதன் மூலம் உர மற்றும் நீர் அட்டவணை துல்லியமாக கணக்கிடப்படும்.'
-                  : 'Please confirm your planned acreage and soil type before proceeding to Agri Tracker for accurate irrigation and fertilizer scheduling.'}
-              </p>
-
               {/* 1. Acres Input Field */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-slate-700 flex items-center justify-between">

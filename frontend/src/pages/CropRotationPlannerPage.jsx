@@ -109,11 +109,6 @@ export default function CropRotationPlannerPage() {
             <RotateCcw className="w-6 h-6 sm:w-7 sm:h-7 text-[#238636] shrink-0" />
             <span>{lang === 'ta' ? 'பயிர் சுழற்சித் திட்டம்' : 'Crop Rotation Planner'}</span>
           </h1>
-          <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
-            {lang === 'ta'
-              ? 'மண்வளம் மற்றும் லாபத்தை அதிகரிக்கும் 3 பருவ சுழற்சி முறை'
-              : '3-Season Climate-Smart Rotation Cycle for Maximum Soil Health & Profit'}
-          </p>
         </div>
 
         {/* Compact District Selector */}
@@ -278,11 +273,6 @@ export default function CropRotationPlannerPage() {
                   {lang === 'ta' && activeStrategy.name_tamil ? activeStrategy.name_tamil : activeStrategy.name}
                 </h2>
               </div>
-              <p className="text-xs text-slate-500 font-medium mt-0.5 leading-relaxed">
-                {lang === 'ta'
-                  ? 'ஆண்டு முழுவதும் உங்கள் நிலத்தில் அடுத்தடுத்து நட வேண்டிய பயிர்கள்:'
-                  : 'Annual sequential planting roadmap across 3 agricultural seasons:'}
-              </p>
             </div>
 
             <button

@@ -371,9 +371,6 @@ export default function DashboardPage() {
           <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
             {user?.name ? `${user.name} (${activeDistrict} Farm)` : `${activeDistrict} Agricultural Dashboard`}
           </h1>
-          <p className="text-emerald-100 text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed">
-            {t('dashboard.overviewSubtitle')}
-          </p>
         </div>
 
         {/* Quick Action Buttons - Single Line on Mobile & Desktop */}
@@ -528,11 +525,6 @@ export default function DashboardPage() {
                   {registeredCountry}
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                {lang === 'ta'
-                  ? `${activeDistrict} மாவட்ட எல்லை மற்றும் விவசாய சூழல் வரைபடம்.`
-                  : `Boundary GeoJSON map and agricultural conditions for ${activeDistrict}.`}
-              </p>
             </div>
           </div>
         </div>
@@ -729,11 +721,6 @@ export default function DashboardPage() {
               <h3 className="font-extrabold text-sm sm:text-base text-slate-900 tracking-tight">
                 {lang === 'ta' ? 'இன்றைய வானிலை கணிப்பு & விவசாய வழிகாட்டுதல்' : "Today's Weather Forecast & Advisory"}
               </h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                {lang === 'ta'
-                  ? `${activeDistrict} பகுதிக்கான இன்றைய நேரலை வானிலை மற்றும் விவசாய முன்னறிவிப்பு.`
-                  : `Daily weather conditions and farm advisory for ${activeDistrict}.`}
-              </p>
             </div>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -910,9 +897,6 @@ export default function DashboardPage() {
                 {lang === 'ta' ? `இன்று வரை (${todayPrediction?.date || 'Current Date'})` : `Through Today (${todayPrediction?.date || 'Current Date'})`}
               </span>
             </div>
-            <p className="text-[11px] sm:text-xs text-slate-400">
-              {lang === 'ta' ? 'தினசரி வெப்பநிலை மற்றும் மழைப்பொழிவு விவரம்.' : 'Daily temperature and rainfall observations through today.'}
-            </p>
           </div>
           <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold text-slate-500 bg-slate-50 px-2.5 py-1 rounded-xl border border-slate-200/70 self-start sm:self-auto shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#0284c7]" /> {lang === 'ta' ? 'மழை' : 'Rain'}

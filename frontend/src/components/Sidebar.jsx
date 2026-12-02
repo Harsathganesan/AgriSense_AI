@@ -6,12 +6,10 @@ import {
   Sprout,
   CalendarCheck2,
   RotateCcw,
-  Sparkles,
   History,
   Settings,
   Leaf,
   MapPin,
-  Stethoscope,
   X
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -25,9 +23,7 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/soil-health', label: t('nav.soilHealth'), icon: FlaskConical },
     { to: '/crop-explorer', label: t('nav.cropExplorer'), icon: Sprout },
     { to: '/agri-tracker', label: t('nav.agriTracker'), icon: CalendarCheck2, badge: 'Track' },
-    { to: '/plant-doctor', label: t('nav.plantDoctor') || (lang === 'ta' ? 'பயிர் மருத்துவர்' : 'Plant Doctor'), icon: Stethoscope, badge: 'AI' },
     { to: '/rotation-planner', label: t('nav.rotationPlanner'), icon: RotateCcw },
-    { to: '/ai-assistant', label: t('nav.aiAssistant'), icon: Sparkles, badge: 'AI' },
     { to: '/history', label: t('nav.history'), icon: History },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];

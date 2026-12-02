@@ -100,11 +100,6 @@ export default function SettingsPage() {
           <Settings className="w-6 h-6 sm:w-7 sm:h-7 text-[#238636] shrink-0" />
           <span>{t('nav.settings')}</span>
         </h1>
-        <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-          {lang === 'ta'
-            ? 'விவசாயி சுயவிவரம் மற்றும் மொழி விருப்பத்தேர்வுகள்.'
-            : 'Farmer profile and language localization preferences.'}
-        </p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-4 sm:space-y-6">
@@ -187,11 +182,6 @@ export default function SettingsPage() {
                   <option key={d} value={d}>{d}</option>
                 ))}
               </select>
-              <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                {lang === 'ta'
-                  ? 'இது உங்கள் பண்ணை பகுதிக்கான அடிப்படை மண் மற்றும் நாசா காலநிலைக் குறிப்புகளை அமைக்கும்.'
-                  : 'This sets your baseline district, GeoJSON boundaries, and NASA agro-climatology references.'}
-              </p>
             </div>
           </div>
         </div>
@@ -202,12 +192,6 @@ export default function SettingsPage() {
             <Languages className="w-4 h-4 text-[#238636]" />
             <span>{lang === 'ta' ? 'மொழி விருப்பங்கள்' : 'Language & Accessibility'}</span>
           </div>
-
-          <p className="text-xs text-slate-500 leading-relaxed">
-            {lang === 'ta'
-              ? 'பயன்பாட்டு இடைமுகம் மற்றும் தகவல்களுக்கான மொழியைத் தேர்வுசெய்யவும்.'
-              : 'Select your preferred display language for UI labels, charts, and AI assistant interactions.'}
-          </p>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-md pt-1">
             <button

@@ -110,13 +110,6 @@ export const rotationApi = {
   getLatest: (farmId) => axios.get(`/api/rotation/latest?farm_id=${farmId}`),
 };
 
-export const assistantApi = {
-  chat: (message, district, language, history = []) =>
-    axios.post('/api/assistant/chat', { message, district, language, history }),
-  getPrompts: (language, district) =>
-    axios.get(`/api/assistant/prompts?language=${language}${district ? `&district=${encodeURIComponent(district)}` : ''}`),
-};
-
 export const reportsApi = {
   generate: (farmId = 'default_farm', district = 'Thanjavur') =>
     axios.post('/api/reports/generate', { farm_id: farmId, district }),
@@ -149,17 +142,6 @@ export const districtApi = {
   getRotation: (district, state = 'Tamil Nadu', country = 'India') =>
     axios.get(`/api/district/rotation?district=${encodeURIComponent(district)}&state=${encodeURIComponent(state)}&country=${encodeURIComponent(country)}`),
   whatIf: (data) => axios.post('/api/district/rotation/what-if', data),
-};
-
-export const diseaseApi = {
-  predict: (formData) => axios.post('/api/disease/predict', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  }),
-  getClasses: () => axios.get('/api/disease/classes'),
-  getHealth: () => axios.get('/api/disease/health'),
-  getHistory: () => axios.get('/api/disease/history'),
-  getScan: (scanId) => axios.get(`/api/disease/scan/${scanId}`),
-  deleteScan: (scanId) => axios.delete(`/api/disease/scan/${scanId}`),
 };
 
 

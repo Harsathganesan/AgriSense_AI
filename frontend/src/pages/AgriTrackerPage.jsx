@@ -463,13 +463,8 @@ export default function AgriTrackerPage() {
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <CalendarCheck2 className="w-6 h-6 sm:w-7 sm:h-7 text-[#238636]" />
-            <span>{lang === 'ta' ? 'அக்ரி டிராக்கர் (பயிர் வழிகாட்டி)' : 'Agri Tracker (Crop Lifecycle Manager)'}</span>
+            <span>{lang === 'ta' ? 'அக்ரி டிராக்கர் (பயிர் வழிகாட்டி)' : 'Agri Tracker'}</span>
           </h1>
-          <p className="text-[11px] sm:text-xs text-slate-500 font-medium leading-relaxed">
-            {lang === 'ta'
-              ? 'பயிர் எக்ஸ்ப்ளோரரில் நீங்கள் தேர்ந்தெடுத்த பயிர் மட்டுமே இங்கு காட்டப்படும். அட்டவணையைப் பார்க்க பயிரைத் தொடவும்.'
-              : 'Only crops selected in Crop Explorer appear here. Click the crop card to view its tracking schedule.'}
-          </p>
         </div>
 
         {/* Empty State: If no crop has been tracked in Crop Explorer yet */}
@@ -594,17 +589,12 @@ export default function AgriTrackerPage() {
           </div>
         </div>
 
-        {/* Title and Scaling Subtitle */}
+        {/* Title */}
         <div>
           <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2 leading-snug">
             <CalendarCheck2 className="w-5 h-5 sm:w-6 sm:h-6 text-[#238636] shrink-0" />
             <span>{lang === 'ta' ? activeCrop.name_ta : activeCrop.name} - {lang === 'ta' ? 'சாகுபடி அட்டவணை' : 'Tracking Schedule'}</span>
           </h1>
-          <p className="text-[11px] sm:text-xs text-slate-500 mt-1 font-medium leading-relaxed">
-            {lang === 'ta'
-              ? `${activeDistrict} மாவட்டத்திற்கான நாள்வாரியான நீர் பாசனம் & உர அட்டவணை (${confirmedAcres} ஏக்கருக்கு கணக்கிடப்பட்டது).`
-              : `Day-by-day irrigation stages & certified fertilizer dosages for ${activeDistrict} (scaled for ${confirmedAcres} ${confirmedAcres === 1 ? 'Acre' : 'Acres'}).`}
-          </p>
         </div>
       </div>
 

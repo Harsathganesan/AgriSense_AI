@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import get_collection
 from app.services.auth_service import AuthService
-from app.routes import auth, farms, nasa, soil, crops, rotation, assistant, reports, history, location, analysis, district, disease
+from app.routes import auth, farms, nasa, soil, crops, rotation, reports, history, location, analysis, district
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    description="Smart Crop Rotation & Soil Health Decision Platform powered by NASA Earth Observations and Gemini AI",
+    description="Smart Crop Rotation & Soil Health Decision Platform powered by NASA Earth Observations",
     redirect_slashes=False,
     lifespan=lifespan
 )
@@ -96,13 +96,11 @@ app.include_router(nasa.router, prefix=settings.API_PREFIX)
 app.include_router(soil.router, prefix=settings.API_PREFIX)
 app.include_router(crops.router, prefix=settings.API_PREFIX)
 app.include_router(rotation.router, prefix=settings.API_PREFIX)
-app.include_router(assistant.router, prefix=settings.API_PREFIX)
 app.include_router(reports.router, prefix=settings.API_PREFIX)
 app.include_router(history.router, prefix=settings.API_PREFIX)
 app.include_router(location.router, prefix=settings.API_PREFIX)
 app.include_router(analysis.router, prefix=settings.API_PREFIX)
 app.include_router(district.router, prefix=settings.API_PREFIX)
-app.include_router(disease.router, prefix=settings.API_PREFIX)
 
 # Also register without prefix so endpoints work whether requested as /api/crops or /crops
 app.include_router(auth.router)
@@ -111,13 +109,11 @@ app.include_router(nasa.router)
 app.include_router(soil.router)
 app.include_router(crops.router)
 app.include_router(rotation.router)
-app.include_router(assistant.router)
 app.include_router(reports.router)
 app.include_router(history.router)
 app.include_router(location.router)
 app.include_router(analysis.router)
 app.include_router(district.router)
-app.include_router(disease.router)
 
 @app.get("/")
 @app.get("/api")
@@ -142,8 +138,7 @@ async def health_check():
         "version": settings.VERSION,
         "database": db_info.get("database_type", "Active"),
         "database_connected": db_info.get("connected", False),
-        "nasa_services": "Operational",
-        "gemini_assistant": "Available" if settings.GEMINI_API_KEY else "Agronomy Mode"
+        "nasa_services": "Operational"
     }
 
 @app.get("/db-status")

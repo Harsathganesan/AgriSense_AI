@@ -87,11 +87,6 @@ export default function HistoryPage() {
             <History className="w-6 h-6 sm:w-7 sm:h-7 text-[#238636] shrink-0" />
             <span>{t('nav.history')}</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-            {lang === 'ta'
-              ? 'அனைத்து பகுப்பாய்வுகள், நாசா தரவு ஒத்திசைவுகள் மற்றும் பரிந்துரைகளின் காலவரிசைப் பதிவு.'
-              : 'Chronological audit log of all algorithmic analyses, NASA syncs, and generated recommendations.'}
-          </p>
         </div>
 
         {/* Filter Pills with Horizontal Scroll on Mobile */}

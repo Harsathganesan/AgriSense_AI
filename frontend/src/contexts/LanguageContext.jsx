@@ -12,10 +12,6 @@ const translations = {
       cropExplorer: "Crop Explorer",
       agriTracker: "Agri Tracker",
       rotationPlanner: "Crop Rotation Planner",
-      plantDoctor: "Plant Doctor",
-      aiAssistant: "AI Farm Assistant",
-      farmMap: "District Map",
-      reports: "Reports",
       history: "History",
       settings: "Settings",
       logout: "Sign Out"
@@ -50,8 +46,7 @@ const translations = {
       recommendedRotation: "Recommended Crop Sequence",
       quickActions: "Quick Farm Operations",
       planRotation: "Plan Next Rotation",
-      testSoil: "Enter Soil Test",
-      askAi: "Ask AI Assistant"
+      testSoil: "Enter Soil Test"
     },
     rotation: {
       title: "Intelligent Crop Rotation Decision Engine",
@@ -83,13 +78,6 @@ const translations = {
       ec: "Electrical Conductivity (EC)",
       scoreCard: "Comprehensive Fertility Scorecard",
       guidelines: "Agronomic Soil Management Advisory"
-    },
-    assistant: {
-      title: "AgriSense AI Farm Assistant",
-      subtitle: "Ask farm-specific questions grounded on your actual soil tests, NASA telemetry, and crop plans in English or தமிழ்.",
-      placeholder: "Ask anything about crop rotation, soil health, fertilizer reduction or NASA weather...",
-      send: "Ask Assistant",
-      suggested: "Suggested Farmer Queries"
     }
   },
   ta: {
@@ -103,10 +91,6 @@ const translations = {
       cropExplorer: "பயிர் களஞ்சியம்",
       agriTracker: "பயிர் கண்காணிப்பாளர்",
       rotationPlanner: "பயிர் சுழற்சி திட்டம்",
-      plantDoctor: "பயிர் மருத்துவர் (AI)",
-      aiAssistant: "AI வேளாண் உதவியாளர்",
-      farmMap: "மாவட்ட வரைபடம்",
-      reports: "அறிக்கைகள்",
       history: "முந்தைய பதிவுகள்",
       settings: "அமைப்புகள்",
       logout: "வெளியேறு"
@@ -141,8 +125,7 @@ const translations = {
       recommendedRotation: "பரிந்துரைக்கப்பட்ட பயிர் சுழற்சி முறை",
       quickActions: "விரைவு செயல்பாடுகள்",
       planRotation: "புதிய சுழற்சி திட்டம்",
-      testSoil: "மண் பரிசோதனை சேர்க்க",
-      askAi: "AI உதவியாளரிடம் கேட்க"
+      testSoil: "மண் பரிசோதனை சேர்க்க"
     },
     rotation: {
       title: "அறிவார்ந்த பயிர் சுழற்சி திட்டமிடுதல்",

@@ -116,20 +116,6 @@ async def run_all_tests():
         sim_data = r.json()
         print("✓ What-If Drought & Climate Simulation Passed:", sim_data["impact_analysis"]["recommended_pivot"])
 
-        # Test 9: AI Farm Assistant
-        r = await client.post(
-            "/api/assistant/chat",
-            json={
-                "message": "Explain crop rotation benefits for my farm in Tamil",
-                "farm_id": farm_id,
-                "language": "ta"
-            },
-            headers=headers
-        )
-        assert r.status_code == 200
-        ai_reply = r.json()
-        print("✓ AI Farm Assistant (Tamil/English) Passed. Engine:", ai_reply.get("engine"))
-
         # Test 10: PDF Report Generation
         r = await client.post(
             "/api/reports/generate",
@@ -147,7 +133,7 @@ async def run_all_tests():
         print(f"✓ History Log Passed: {len(history_items)} entries tracked.")
 
     print("\n=======================================================")
-    print("ALL 11 BACKEND API MODULES & INTEGRATIONS PASSED 100%!")
+    print("ALL 10 BACKEND API MODULES & INTEGRATIONS PASSED 100%!")
     print("=======================================================")
 
 if __name__ == "__main__":

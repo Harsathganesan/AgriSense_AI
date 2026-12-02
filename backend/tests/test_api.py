@@ -129,18 +129,6 @@ class TestAgriSenseAPI(unittest.TestCase):
         self.assertIn("impact_analysis", data)
         self.assertIn("strategies", data)
 
-    def test_09_assistant_chat(self):
-        farms_resp = self.client.get("/api/farms", headers=self.headers)
-        farm_id = farms_resp.json()[0]["id"]
-
-        resp_en = self.client.post(
-            "/api/assistant/chat",
-            json={"message": "What is the recommended crop rotation?", "farm_id": farm_id, "language": "en"},
-            headers=self.headers
-        )
-        self.assertEqual(resp_en.status_code, 200)
-        self.assertIn("reply", resp_en.json())
-
     def test_10_pdf_report_generate(self):
         farms_resp = self.client.get("/api/farms", headers=self.headers)
         farm_id = farms_resp.json()[0]["id"]

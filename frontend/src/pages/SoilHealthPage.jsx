@@ -103,11 +103,6 @@ export default function SoilHealthPage() {
               <FlaskConical className="w-7 h-7 text-[#238636]" />
               {lang === 'ta' ? 'மண் வளம் மற்றும் ஊட்டச்சத்து' : 'Soil Health & Diagnostics'}
             </h1>
-            <p className="text-xs text-slate-500 mt-1 font-medium">
-              {lang === 'ta'
-                ? `${selectedDistrict} மாவட்ட மண் வளம் மற்றும் ஊட்டச்சத்து பகுப்பாய்வு`
-                : `${selectedDistrict} district soil health and nutrient diagnostics`}
-            </p>
           </div>
 
           {/* District Dropdown Selector */}

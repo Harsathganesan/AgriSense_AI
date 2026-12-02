@@ -5,7 +5,7 @@ import Header from './Header';
 import {
   LayoutDashboard,
   MapPin,
-  Stethoscope,
+  Sprout,
   FlaskConical,
   CalendarCheck2
 } from 'lucide-react';
@@ -18,7 +18,7 @@ export default function Layout() {
   const mobileNavItems = [
     { to: '/', label: lang === 'ta' ? 'முகப்பு' : 'Home', icon: LayoutDashboard },
     { to: '/my-farm', label: lang === 'ta' ? 'பண்ணை' : 'My Farm', icon: MapPin },
-    { to: '/plant-doctor', label: lang === 'ta' ? 'மருத்துவர்' : 'Doctor', icon: Stethoscope },
+    { to: '/crop-explorer', label: lang === 'ta' ? 'பயிர்கள்' : 'Crops', icon: Sprout },
     { to: '/soil-health', label: lang === 'ta' ? 'மண் நலம்' : 'Soil', icon: FlaskConical },
     { to: '/agri-tracker', label: lang === 'ta' ? 'டிராக்கர்' : 'Tracker', icon: CalendarCheck2 }
   ];

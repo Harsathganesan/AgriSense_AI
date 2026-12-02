@@ -239,11 +239,6 @@ export default function MyFarmPage() {
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
               {lang === 'ta' ? 'என் பண்ணை (My Farm)' : 'My Farm'}
             </h1>
-            <p className="text-xs md:text-sm text-slate-500 font-medium">
-              {lang === 'ta'
-                ? `${loc?.district || userDistrict} பண்ணை இருப்பிடம், மண் கட்டமைப்பு மற்றும் நாசா வானிலை ஆய்வு`
-                : `${loc?.district || userDistrict} farm coordinates, soil composition & NASA weather telemetry`}
-            </p>
           </div>
         </div>
 
