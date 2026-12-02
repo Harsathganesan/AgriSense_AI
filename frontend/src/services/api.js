@@ -144,5 +144,10 @@ export const districtApi = {
   whatIf: (data) => axios.post('/api/district/rotation/what-if', data),
 };
 
+export const yieldApi = {
+  getAnalytics: () => axios.get('/api/yield/analytics'),
+  predict: (data) => axios.post('/api/yield/predict', data),
+};
+
 
 

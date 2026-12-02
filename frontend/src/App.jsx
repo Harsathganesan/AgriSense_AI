@@ -11,6 +11,7 @@ import SoilHealthPage from './pages/SoilHealthPage';
 import CropExplorerPage from './pages/CropExplorerPage';
 import AgriTrackerPage from './pages/AgriTrackerPage';
 import CropRotationPlannerPage from './pages/CropRotationPlannerPage';
+import YieldPredictionPage from './pages/YieldPredictionPage';
 import HistoryPage from './pages/HistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import LoginPage from './pages/LoginPage';
@@ -59,6 +60,7 @@ export default function App() {
                 <Route path="agri-tracker" element={<AgriTrackerPage />} />
                 <Route path="rotation-planner" element={<CropRotationPlannerPage />} />
                 <Route path="crop-rotation" element={<Navigate to="/rotation-planner" replace />} />
+                <Route path="yield-prediction" element={<YieldPredictionPage />} />
                 <Route path="history" element={<HistoryPage />} />
                 <Route path="settings" element={<SettingsPage />} />
               </Route>

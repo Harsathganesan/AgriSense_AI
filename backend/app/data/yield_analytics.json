@@ -1,0 +1,1157 @@
+{
+  "dataset_info": {
+    "raw_rows": 28242,
+    "clean_rows": 25932,
+    "duplicates_removed": 2310,
+    "columns": 7,
+    "missing_values": 0,
+    "missing_before": 0,
+    "year_min": 1990,
+    "year_max": 2013,
+    "areas_count": 101,
+    "crops_count": 10
+  },
+  "best_model": {
+    "algorithm": "Random Forest",
+    "r2_score": 0.9833,
+    "model_size_mb": 25.4
+  },
+  "model_comparison": [
+    {
+      "algorithm": "Random Forest",
+      "r2_score": 0.9833,
+      "mae_hg_ha": 4221.72,
+      "rmse_hg_ha": 10999.9
+    },
+    {
+      "algorithm": "Decision Tree",
+      "r2_score": 0.972,
+      "mae_hg_ha": 4496.28,
+      "rmse_hg_ha": 14233.98
+    },
+    {
+      "algorithm": "HistGradientBoosting (XGBoost-class)",
+      "r2_score": 0.9527,
+      "mae_hg_ha": 11009.45,
+      "rmse_hg_ha": 18519.03
+    },
+    {
+      "algorithm": "Gradient Boosting",
+      "r2_score": 0.8137,
+      "mae_hg_ha": 22744.9,
+      "rmse_hg_ha": 36743.91
+    },
+    {
+      "algorithm": "Linear Regression",
+      "r2_score": 0.0799,
+      "mae_hg_ha": 62177.71,
+      "rmse_hg_ha": 81661.32
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Item",
+      "label": "Crop Type (Item)",
+      "importance_pct": 59.81
+    },
+    {
+      "feature": "pesticides_tonnes",
+      "label": "Pesticides Used",
+      "importance_pct": 11.83
+    },
+    {
+      "feature": "avg_temp",
+      "label": "Average Temperature",
+      "importance_pct": 10.28
+    },
+    {
+      "feature": "average_rain_fall_mm_per_year",
+      "label": "Rainfall",
+      "importance_pct": 8.08
+    },
+    {
+      "feature": "Area",
+      "label": "Area",
+      "importance_pct": 6.9
+    },
+    {
+      "feature": "Year",
+      "label": "Year",
+      "importance_pct": 3.1
+    }
+  ],
+  "crop_stats": [
+    {
+      "item_id": 0,
+      "crop_name": "Cassava",
+      "crop_tamil": "\u0bae\u0bb0\u0bb5\u0bb3\u0bcd\u0bb3\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0bb4\u0b99\u0bcd\u0b95\u0bc1 (Cassava)",
+      "records": 1889,
+      "avg_yield_hg_ha": 145649.69,
+      "india_avg_yield_hg_ha": 282957.71,
+      "avg_rainfall_mm": 1499.6,
+      "avg_temp_c": 24.3
+    },
+    {
+      "item_id": 1,
+      "crop_name": "Maize",
+      "crop_tamil": "\u0bae\u0b95\u0bcd\u0b95\u0bbe\u0b9a\u0bcd\u0b9a\u0bcb\u0bb3\u0bae\u0bcd (Maize)",
+      "records": 3824,
+      "avg_yield_hg_ha": 37139.32,
+      "india_avg_yield_hg_ha": 19370.49,
+      "avg_rainfall_mm": 1092.8,
+      "avg_temp_c": 19.8
+    },
+    {
+      "item_id": 2,
+      "crop_name": "Plantains and others",
+      "crop_tamil": "\u0bb5\u0bbe\u0bb4\u0bc8 (Plantains)",
+      "records": 556,
+      "avg_yield_hg_ha": 106041.32,
+      "india_avg_yield_hg_ha": null,
+      "avg_rainfall_mm": 1853.9,
+      "avg_temp_c": 24.2
+    },
+    {
+      "item_id": 3,
+      "crop_name": "Potatoes",
+      "crop_tamil": "\u0b89\u0bb0\u0bc1\u0bb3\u0bc8\u0b95\u0bcd\u0b95\u0bbf\u0bb4\u0b99\u0bcd\u0b95\u0bc1 (Potatoes)",
+      "records": 3956,
+      "avg_yield_hg_ha": 198665.73,
+      "india_avg_yield_hg_ha": 182332.15,
+      "avg_rainfall_mm": 1051.5,
+      "avg_temp_c": 18.8
+    },
+    {
+      "item_id": 4,
+      "crop_name": "Rice, paddy",
+      "crop_tamil": "\u0ba8\u0bc6\u0bb2\u0bcd (Rice, paddy)",
+      "records": 3091,
+      "avg_yield_hg_ha": 41296.03,
+      "india_avg_yield_hg_ha": 30332.49,
+      "avg_rainfall_mm": 1188.6,
+      "avg_temp_c": 21.2
+    },
+    {
+      "item_id": 5,
+      "crop_name": "Sorghum",
+      "crop_tamil": "\u0b9a\u0bcb\u0bb3\u0bae\u0bcd (Sorghum)",
+      "records": 2770,
+      "avg_yield_hg_ha": 19099.77,
+      "india_avg_yield_hg_ha": 8462.03,
+      "avg_rainfall_mm": 1008.5,
+      "avg_temp_c": 21.3
+    },
+    {
+      "item_id": 6,
+      "crop_name": "Soybeans",
+      "crop_tamil": "\u0b9a\u0bcb\u0baf\u0bbe\u0baa\u0bc0\u0ba9\u0bcd\u0bb8\u0bcd (Soybeans)",
+      "records": 2940,
+      "avg_yield_hg_ha": 16992.19,
+      "india_avg_yield_hg_ha": 10369.49,
+      "avg_rainfall_mm": 1112.6,
+      "avg_temp_c": 19.4
+    },
+    {
+      "item_id": 7,
+      "crop_name": "Sweet potatoes",
+      "crop_tamil": "\u0b9a\u0bb0\u0bcd\u0b95\u0bcd\u0b95\u0bb0\u0bc8\u0bb5\u0bb3\u0bcd\u0bb3\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0bb4\u0b99\u0bcd\u0b95\u0bc1 (Sweet potatoes)",
+      "records": 2593,
+      "avg_yield_hg_ha": 119656.52,
+      "india_avg_yield_hg_ha": 87871.89,
+      "avg_rainfall_mm": 1239.7,
+      "avg_temp_c": 22.2
+    },
+    {
+      "item_id": 8,
+      "crop_name": "Wheat",
+      "crop_tamil": "\u0b95\u0bcb\u0ba4\u0bc1\u0bae\u0bc8 (Wheat)",
+      "records": 3539,
+      "avg_yield_hg_ha": 30125.68,
+      "india_avg_yield_hg_ha": 26576.93,
+      "avg_rainfall_mm": 939.0,
+      "avg_temp_c": 17.9
+    },
+    {
+      "item_id": 9,
+      "crop_name": "Yams",
+      "crop_tamil": "\u0b9a\u0bc7\u0ba9\u0bc8\u0b95\u0bcd\u0b95\u0bbf\u0bb4\u0b99\u0bcd\u0b95\u0bc1 (Yams)",
+      "records": 774,
+      "avg_yield_hg_ha": 112105.63,
+      "india_avg_yield_hg_ha": null,
+      "avg_rainfall_mm": 1629.7,
+      "avg_temp_c": 23.2
+    }
+  ],
+  "areas": [
+    {
+      "area_id": 0,
+      "label": "Albania",
+      "records": 99,
+      "avg_rainfall_mm": 1485.0,
+      "avg_temp_c": 16.3,
+      "avg_pesticides_tonnes": 601.2
+    },
+    {
+      "area_id": 1,
+      "label": "Algeria",
+      "records": 114,
+      "avg_rainfall_mm": 89.0,
+      "avg_temp_c": 17.5,
+      "avg_pesticides_tonnes": 4226.8
+    },
+    {
+      "area_id": 2,
+      "label": "Region #2",
+      "records": 164,
+      "avg_rainfall_mm": 1010.0,
+      "avg_temp_c": 24.3,
+      "avg_pesticides_tonnes": 56.7
+    },
+    {
+      "area_id": 3,
+      "label": "Argentina",
+      "records": 368,
+      "avg_rainfall_mm": 591.0,
+      "avg_temp_c": 17.7,
+      "avg_pesticides_tonnes": 67929.5
+    },
+    {
+      "area_id": 4,
+      "label": "Armenia",
+      "records": 63,
+      "avg_rainfall_mm": 562.0,
+      "avg_temp_c": 9.6,
+      "avg_pesticides_tonnes": 138.6
+    },
+    {
+      "area_id": 5,
+      "label": "Australia",
+      "records": 966,
+      "avg_rainfall_mm": 534.0,
+      "avg_temp_c": 16.6,
+      "avg_pesticides_tonnes": 33115.1
+    },
+    {
+      "area_id": 6,
+      "label": "Region #6",
+      "records": 96,
+      "avg_rainfall_mm": 1110.0,
+      "avg_temp_c": 9.1,
+      "avg_pesticides_tonnes": 3587.8
+    },
+    {
+      "area_id": 7,
+      "label": "Region #7",
+      "records": 116,
+      "avg_rainfall_mm": 447.0,
+      "avg_temp_c": 12.4,
+      "avg_pesticides_tonnes": 220.0
+    },
+    {
+      "area_id": 8,
+      "label": "Bangladesh",
+      "records": 67,
+      "avg_rainfall_mm": 1292.0,
+      "avg_temp_c": 25.5,
+      "avg_pesticides_tonnes": 367.6
+    },
+    {
+      "area_id": 9,
+      "label": "Region #9",
+      "records": 29,
+      "avg_rainfall_mm": 83.0,
+      "avg_temp_c": 26.7,
+      "avg_pesticides_tonnes": 13.0
+    },
+    {
+      "area_id": 10,
+      "label": "Region #10",
+      "records": 147,
+      "avg_rainfall_mm": 2666.0,
+      "avg_temp_c": 26.1,
+      "avg_pesticides_tonnes": 6609.5
+    },
+    {
+      "area_id": 11,
+      "label": "Brazil",
+      "records": 63,
+      "avg_rainfall_mm": 618.0,
+      "avg_temp_c": 6.7,
+      "avg_pesticides_tonnes": 8407.7
+    },
+    {
+      "area_id": 12,
+      "label": "Region #12",
+      "records": 39,
+      "avg_rainfall_mm": 847.0,
+      "avg_temp_c": 11.0,
+      "avg_pesticides_tonnes": 7358.0
+    },
+    {
+      "area_id": 13,
+      "label": "Region #13",
+      "records": 64,
+      "avg_rainfall_mm": 416.0,
+      "avg_temp_c": 19.6,
+      "avg_pesticides_tonnes": 17.1
+    },
+    {
+      "area_id": 14,
+      "label": "Region #14",
+      "records": 1854,
+      "avg_rainfall_mm": 1761.0,
+      "avg_temp_c": 23.4,
+      "avg_pesticides_tonnes": 189028.1
+    },
+    {
+      "area_id": 15,
+      "label": "Region #15",
+      "records": 138,
+      "avg_rainfall_mm": 608.0,
+      "avg_temp_c": 9.4,
+      "avg_pesticides_tonnes": 2674.2
+    },
+    {
+      "area_id": 16,
+      "label": "Canada",
+      "records": 184,
+      "avg_rainfall_mm": 748.0,
+      "avg_temp_c": 28.7,
+      "avg_pesticides_tonnes": 191.1
+    },
+    {
+      "area_id": 17,
+      "label": "Region #17",
+      "records": 207,
+      "avg_rainfall_mm": 1274.0,
+      "avg_temp_c": 21.4,
+      "avg_pesticides_tonnes": 213.5
+    },
+    {
+      "area_id": 18,
+      "label": "Region #18",
+      "records": 230,
+      "avg_rainfall_mm": 1604.0,
+      "avg_temp_c": 25.2,
+      "avg_pesticides_tonnes": 748.3
+    },
+    {
+      "area_id": 19,
+      "label": "Region #19",
+      "records": 552,
+      "avg_rainfall_mm": 537.0,
+      "avg_temp_c": 7.2,
+      "avg_pesticides_tonnes": 43102.2
+    },
+    {
+      "area_id": 20,
+      "label": "Colombia",
+      "records": 161,
+      "avg_rainfall_mm": 1342.0,
+      "avg_temp_c": 25.5,
+      "avg_pesticides_tonnes": 18.0
+    },
+    {
+      "area_id": 21,
+      "label": "Region #21",
+      "records": 230,
+      "avg_rainfall_mm": 1522.0,
+      "avg_temp_c": 9.7,
+      "avg_pesticides_tonnes": 12674.2
+    },
+    {
+      "area_id": 22,
+      "label": "Region #22",
+      "records": 414,
+      "avg_rainfall_mm": 3240.0,
+      "avg_temp_c": 24.9,
+      "avg_pesticides_tonnes": 52977.7
+    },
+    {
+      "area_id": 23,
+      "label": "Region #23",
+      "records": 105,
+      "avg_rainfall_mm": 1113.0,
+      "avg_temp_c": 10.6,
+      "avg_pesticides_tonnes": 2406.0
+    },
+    {
+      "area_id": 24,
+      "label": "Region #24",
+      "records": 50,
+      "avg_rainfall_mm": 703.0,
+      "avg_temp_c": 9.0,
+      "avg_pesticides_tonnes": 3909.8
+    },
+    {
+      "area_id": 25,
+      "label": "Region #25",
+      "records": 368,
+      "avg_rainfall_mm": 1410.0,
+      "avg_temp_c": 26.8,
+      "avg_pesticides_tonnes": 5016.7
+    },
+    {
+      "area_id": 26,
+      "label": "Egypt",
+      "records": 621,
+      "avg_rainfall_mm": 2274.0,
+      "avg_temp_c": 20.5,
+      "avg_pesticides_tonnes": 10821.7
+    },
+    {
+      "area_id": 27,
+      "label": "Region #27",
+      "records": 322,
+      "avg_rainfall_mm": 51.0,
+      "avg_temp_c": 21.6,
+      "avg_pesticides_tonnes": 7594.5
+    },
+    {
+      "area_id": 28,
+      "label": "Region #28",
+      "records": 184,
+      "avg_rainfall_mm": 1784.0,
+      "avg_temp_c": 26.1,
+      "avg_pesticides_tonnes": 3143.5
+    },
+    {
+      "area_id": 29,
+      "label": "Region #29",
+      "records": 80,
+      "avg_rainfall_mm": 383.0,
+      "avg_temp_c": 24.8,
+      "avg_pesticides_tonnes": 22.4
+    },
+    {
+      "area_id": 30,
+      "label": "France",
+      "records": 42,
+      "avg_rainfall_mm": 626.0,
+      "avg_temp_c": 6.2,
+      "avg_pesticides_tonnes": 350.2
+    },
+    {
+      "area_id": 31,
+      "label": "Region #31",
+      "records": 46,
+      "avg_rainfall_mm": 536.0,
+      "avg_temp_c": 5.5,
+      "avg_pesticides_tonnes": 1427.7
+    },
+    {
+      "area_id": 32,
+      "label": "Germany",
+      "records": 138,
+      "avg_rainfall_mm": 867.0,
+      "avg_temp_c": 11.4,
+      "avg_pesticides_tonnes": 85238.4
+    },
+    {
+      "area_id": 33,
+      "label": "Region #33",
+      "records": 270,
+      "avg_rainfall_mm": 700.0,
+      "avg_temp_c": 8.4,
+      "avg_pesticides_tonnes": 35217.1
+    },
+    {
+      "area_id": 34,
+      "label": "Region #34",
+      "records": 155,
+      "avg_rainfall_mm": 1187.0,
+      "avg_temp_c": 26.9,
+      "avg_pesticides_tonnes": 294.4
+    },
+    {
+      "area_id": 35,
+      "label": "Region #35",
+      "records": 161,
+      "avg_rainfall_mm": 652.0,
+      "avg_temp_c": 18.2,
+      "avg_pesticides_tonnes": 8328.0
+    },
+    {
+      "area_id": 36,
+      "label": "Region #36",
+      "records": 204,
+      "avg_rainfall_mm": 1996.0,
+      "avg_temp_c": 19.9,
+      "avg_pesticides_tonnes": 13673.2
+    },
+    {
+      "area_id": 37,
+      "label": "Region #37",
+      "records": 171,
+      "avg_rainfall_mm": 1651.0,
+      "avg_temp_c": 27.3,
+      "avg_pesticides_tonnes": 321.6
+    },
+    {
+      "area_id": 38,
+      "label": "Region #38",
+      "records": 124,
+      "avg_rainfall_mm": 2387.0,
+      "avg_temp_c": 27.3,
+      "avg_pesticides_tonnes": 297.1
+    },
+    {
+      "area_id": 39,
+      "label": "Region #39",
+      "records": 184,
+      "avg_rainfall_mm": 1440.0,
+      "avg_temp_c": 27.2,
+      "avg_pesticides_tonnes": 22.5
+    },
+    {
+      "area_id": 40,
+      "label": "Region #40",
+      "records": 204,
+      "avg_rainfall_mm": 1976.0,
+      "avg_temp_c": 24.7,
+      "avg_pesticides_tonnes": 5282.2
+    },
+    {
+      "area_id": 41,
+      "label": "Region #41",
+      "records": 138,
+      "avg_rainfall_mm": 589.0,
+      "avg_temp_c": 10.8,
+      "avg_pesticides_tonnes": 8408.8
+    },
+    {
+      "area_id": 42,
+      "label": "India",
+      "records": 3384,
+      "avg_rainfall_mm": 1083.0,
+      "avg_temp_c": 26.1,
+      "avg_pesticides_tonnes": 48378.8
+    },
+    {
+      "area_id": 43,
+      "label": "Indonesia",
+      "records": 816,
+      "avg_rainfall_mm": 2702.0,
+      "avg_temp_c": 26.9,
+      "avg_pesticides_tonnes": 1673.1
+    },
+    {
+      "area_id": 44,
+      "label": "Region #44",
+      "records": 276,
+      "avg_rainfall_mm": 216.0,
+      "avg_temp_c": 22.0,
+      "avg_pesticides_tonnes": 1003.5
+    },
+    {
+      "area_id": 45,
+      "label": "Region #45",
+      "records": 46,
+      "avg_rainfall_mm": 1118.0,
+      "avg_temp_c": 9.5,
+      "avg_pesticides_tonnes": 2419.9
+    },
+    {
+      "area_id": 46,
+      "label": "Region #46",
+      "records": 322,
+      "avg_rainfall_mm": 832.0,
+      "avg_temp_c": 10.4,
+      "avg_pesticides_tonnes": 80175.9
+    },
+    {
+      "area_id": 47,
+      "label": "Region #47",
+      "records": 161,
+      "avg_rainfall_mm": 2051.0,
+      "avg_temp_c": 27.3,
+      "avg_pesticides_tonnes": 1071.8
+    },
+    {
+      "area_id": 48,
+      "label": "Japan",
+      "records": 784,
+      "avg_rainfall_mm": 1668.0,
+      "avg_temp_c": 15.3,
+      "avg_pesticides_tonnes": 70315.6
+    },
+    {
+      "area_id": 49,
+      "label": "Region #49",
+      "records": 252,
+      "avg_rainfall_mm": 250.0,
+      "avg_temp_c": 5.2,
+      "avg_pesticides_tonnes": 8278.9
+    },
+    {
+      "area_id": 50,
+      "label": "Kenya",
+      "records": 230,
+      "avg_rainfall_mm": 630.0,
+      "avg_temp_c": 16.7,
+      "avg_pesticides_tonnes": 2677.0
+    },
+    {
+      "area_id": 51,
+      "label": "Region #51",
+      "records": 42,
+      "avg_rainfall_mm": 641.0,
+      "avg_temp_c": 6.5,
+      "avg_pesticides_tonnes": 683.1
+    },
+    {
+      "area_id": 52,
+      "label": "Region #52",
+      "records": 92,
+      "avg_rainfall_mm": 661.0,
+      "avg_temp_c": 19.8,
+      "avg_pesticides_tonnes": 1634.9
+    },
+    {
+      "area_id": 53,
+      "label": "Region #53",
+      "records": 92,
+      "avg_rainfall_mm": 788.0,
+      "avg_temp_c": 14.6,
+      "avg_pesticides_tonnes": 32.6
+    },
+    {
+      "area_id": 54,
+      "label": "Region #54",
+      "records": 138,
+      "avg_rainfall_mm": 56.0,
+      "avg_temp_c": 20.1,
+      "avg_pesticides_tonnes": 2823.9
+    },
+    {
+      "area_id": 55,
+      "label": "Region #55",
+      "records": 63,
+      "avg_rainfall_mm": 656.0,
+      "avg_temp_c": 6.7,
+      "avg_pesticides_tonnes": 1418.7
+    },
+    {
+      "area_id": 56,
+      "label": "Region #56",
+      "records": 184,
+      "avg_rainfall_mm": 1513.0,
+      "avg_temp_c": 19.9,
+      "avg_pesticides_tonnes": 156.0
+    },
+    {
+      "area_id": 57,
+      "label": "Region #57",
+      "records": 171,
+      "avg_rainfall_mm": 1181.0,
+      "avg_temp_c": 20.6,
+      "avg_pesticides_tonnes": 362.4
+    },
+    {
+      "area_id": 58,
+      "label": "Region #58",
+      "records": 93,
+      "avg_rainfall_mm": 2875.0,
+      "avg_temp_c": 27.3,
+      "avg_pesticides_tonnes": 43334.3
+    },
+    {
+      "area_id": 59,
+      "label": "Region #59",
+      "records": 207,
+      "avg_rainfall_mm": 282.0,
+      "avg_temp_c": 27.7,
+      "avg_pesticides_tonnes": 21.1
+    },
+    {
+      "area_id": 60,
+      "label": "Mexico",
+      "records": 161,
+      "avg_rainfall_mm": 92.0,
+      "avg_temp_c": 27.9,
+      "avg_pesticides_tonnes": 58.4
+    },
+    {
+      "area_id": 61,
+      "label": "Region #61",
+      "records": 101,
+      "avg_rainfall_mm": 2041.0,
+      "avg_temp_c": 24.2,
+      "avg_pesticides_tonnes": 647.8
+    },
+    {
+      "area_id": 62,
+      "label": "Region #62",
+      "records": 1280,
+      "avg_rainfall_mm": 758.0,
+      "avg_temp_c": 20.3,
+      "avg_pesticides_tonnes": 43539.8
+    },
+    {
+      "area_id": 63,
+      "label": "Region #63",
+      "records": 24,
+      "avg_rainfall_mm": 241.0,
+      "avg_temp_c": 11.5,
+      "avg_pesticides_tonnes": 37.0
+    },
+    {
+      "area_id": 64,
+      "label": "Region #64",
+      "records": 322,
+      "avg_rainfall_mm": 346.0,
+      "avg_temp_c": 18.2,
+      "avg_pesticides_tonnes": 12699.8
+    },
+    {
+      "area_id": 65,
+      "label": "Region #65",
+      "records": 161,
+      "avg_rainfall_mm": 1032.0,
+      "avg_temp_c": 21.8,
+      "avg_pesticides_tonnes": 389.5
+    },
+    {
+      "area_id": 66,
+      "label": "Nepal",
+      "records": 82,
+      "avg_rainfall_mm": 285.0,
+      "avg_temp_c": 20.3,
+      "avg_pesticides_tonnes": 54.6
+    },
+    {
+      "area_id": 67,
+      "label": "Region #67",
+      "records": 115,
+      "avg_rainfall_mm": 1500.0,
+      "avg_temp_c": 15.4,
+      "avg_pesticides_tonnes": 170.7
+    },
+    {
+      "area_id": 68,
+      "label": "Region #68",
+      "records": 69,
+      "avg_rainfall_mm": 778.0,
+      "avg_temp_c": 10.2,
+      "avg_pesticides_tonnes": 10430.4
+    },
+    {
+      "area_id": 69,
+      "label": "Region #69",
+      "records": 92,
+      "avg_rainfall_mm": 1732.0,
+      "avg_temp_c": 13.2,
+      "avg_pesticides_tonnes": 4068.5
+    },
+    {
+      "area_id": 70,
+      "label": "Pakistan",
+      "records": 183,
+      "avg_rainfall_mm": 2280.0,
+      "avg_temp_c": 27.1,
+      "avg_pesticides_tonnes": 4701.5
+    },
+    {
+      "area_id": 71,
+      "label": "Region #71",
+      "records": 161,
+      "avg_rainfall_mm": 151.0,
+      "avg_temp_c": 29.7,
+      "avg_pesticides_tonnes": 34.8
+    },
+    {
+      "area_id": 72,
+      "label": "Region #72",
+      "records": 46,
+      "avg_rainfall_mm": 1414.0,
+      "avg_temp_c": 3.5,
+      "avg_pesticides_tonnes": 750.0
+    },
+    {
+      "area_id": 73,
+      "label": "Region #73",
+      "records": 966,
+      "avg_rainfall_mm": 494.0,
+      "avg_temp_c": 24.7,
+      "avg_pesticides_tonnes": 8630.2
+    },
+    {
+      "area_id": 74,
+      "label": "Region #74",
+      "records": 161,
+      "avg_rainfall_mm": 3142.0,
+      "avg_temp_c": 25.3,
+      "avg_pesticides_tonnes": 113.1
+    },
+    {
+      "area_id": 75,
+      "label": "Region #75",
+      "records": 207,
+      "avg_rainfall_mm": 1738.0,
+      "avg_temp_c": 17.3,
+      "avg_pesticides_tonnes": 8235.7
+    },
+    {
+      "area_id": 76,
+      "label": "Region #76",
+      "records": 78,
+      "avg_rainfall_mm": 600.0,
+      "avg_temp_c": 8.5,
+      "avg_pesticides_tonnes": 13358.7
+    },
+    {
+      "area_id": 77,
+      "label": "Region #77",
+      "records": 138,
+      "avg_rainfall_mm": 854.0,
+      "avg_temp_c": 16.4,
+      "avg_pesticides_tonnes": 13293.8
+    },
+    {
+      "area_id": 78,
+      "label": "Region #78",
+      "records": 69,
+      "avg_rainfall_mm": 74.0,
+      "avg_temp_c": 27.9,
+      "avg_pesticides_tonnes": 44.3
+    },
+    {
+      "area_id": 79,
+      "label": "South Africa",
+      "records": 138,
+      "avg_rainfall_mm": 637.0,
+      "avg_temp_c": 11.8,
+      "avg_pesticides_tonnes": 12087.1
+    },
+    {
+      "area_id": 80,
+      "label": "Region #80",
+      "records": 207,
+      "avg_rainfall_mm": 1212.0,
+      "avg_temp_c": 19.7,
+      "avg_pesticides_tonnes": 366.0
+    },
+    {
+      "area_id": 81,
+      "label": "Spain",
+      "records": 184,
+      "avg_rainfall_mm": 59.0,
+      "avg_temp_c": 26.4,
+      "avg_pesticides_tonnes": 3011.8
+    },
+    {
+      "area_id": 82,
+      "label": "Sri Lanka",
+      "records": 138,
+      "avg_rainfall_mm": 686.0,
+      "avg_temp_c": 25.4,
+      "avg_pesticides_tonnes": 500.9
+    },
+    {
+      "area_id": 83,
+      "label": "Region #83",
+      "records": 84,
+      "avg_rainfall_mm": 1162.0,
+      "avg_temp_c": 10.6,
+      "avg_pesticides_tonnes": 1178.2
+    },
+    {
+      "area_id": 84,
+      "label": "Region #84",
+      "records": 483,
+      "avg_rainfall_mm": 495.0,
+      "avg_temp_c": 18.5,
+      "avg_pesticides_tonnes": 23547.1
+    },
+    {
+      "area_id": 85,
+      "label": "Region #85",
+      "records": 483,
+      "avg_rainfall_mm": 636.0,
+      "avg_temp_c": 15.6,
+      "avg_pesticides_tonnes": 38474.3
+    },
+    {
+      "area_id": 86,
+      "label": "Region #86",
+      "records": 184,
+      "avg_rainfall_mm": 1712.0,
+      "avg_temp_c": 26.6,
+      "avg_pesticides_tonnes": 1575.8
+    },
+    {
+      "area_id": 87,
+      "label": "Region #87",
+      "records": 28,
+      "avg_rainfall_mm": 1712.0,
+      "avg_temp_c": 28.5,
+      "avg_pesticides_tonnes": 2469.5
+    },
+    {
+      "area_id": 88,
+      "label": "Region #88",
+      "records": 138,
+      "avg_rainfall_mm": 2331.0,
+      "avg_temp_c": 27.2,
+      "avg_pesticides_tonnes": 746.2
+    },
+    {
+      "area_id": 89,
+      "label": "Thailand",
+      "records": 46,
+      "avg_rainfall_mm": 624.0,
+      "avg_temp_c": 7.6,
+      "avg_pesticides_tonnes": 1807.6
+    },
+    {
+      "area_id": 90,
+      "label": "Region #90",
+      "records": 92,
+      "avg_rainfall_mm": 1537.0,
+      "avg_temp_c": 7.9,
+      "avg_pesticides_tonnes": 1824.9
+    },
+    {
+      "area_id": 91,
+      "label": "Region #91",
+      "records": 125,
+      "avg_rainfall_mm": 691.0,
+      "avg_temp_c": 8.5,
+      "avg_pesticides_tonnes": 577.1
+    },
+    {
+      "area_id": 92,
+      "label": "Turkey",
+      "records": 161,
+      "avg_rainfall_mm": 1622.0,
+      "avg_temp_c": 27.9,
+      "avg_pesticides_tonnes": 39464.2
+    },
+    {
+      "area_id": 93,
+      "label": "Region #93",
+      "records": 69,
+      "avg_rainfall_mm": 207.0,
+      "avg_temp_c": 19.5,
+      "avg_pesticides_tonnes": 697.4
+    },
+    {
+      "area_id": 94,
+      "label": "Region #94",
+      "records": 625,
+      "avg_rainfall_mm": 593.0,
+      "avg_temp_c": 15.1,
+      "avg_pesticides_tonnes": 33309.2
+    },
+    {
+      "area_id": 95,
+      "label": "United Kingdom",
+      "records": 207,
+      "avg_rainfall_mm": 1180.0,
+      "avg_temp_c": 23.8,
+      "avg_pesticides_tonnes": 83.9
+    },
+    {
+      "area_id": 96,
+      "label": "Region #96",
+      "records": 126,
+      "avg_rainfall_mm": 565.0,
+      "avg_temp_c": 8.4,
+      "avg_pesticides_tonnes": 46535.5
+    },
+    {
+      "area_id": 97,
+      "label": "Region #97",
+      "records": 184,
+      "avg_rainfall_mm": 1220.0,
+      "avg_temp_c": 9.5,
+      "avg_pesticides_tonnes": 28159.4
+    },
+    {
+      "area_id": 98,
+      "label": "Region #98",
+      "records": 161,
+      "avg_rainfall_mm": 1300.0,
+      "avg_temp_c": 17.0,
+      "avg_pesticides_tonnes": 7976.0
+    },
+    {
+      "area_id": 99,
+      "label": "Region #99",
+      "records": 184,
+      "avg_rainfall_mm": 1020.0,
+      "avg_temp_c": 21.1,
+      "avg_pesticides_tonnes": 1500.3
+    },
+    {
+      "area_id": 100,
+      "label": "Region #100",
+      "records": 184,
+      "avg_rainfall_mm": 657.0,
+      "avg_temp_c": 20.8,
+      "avg_pesticides_tonnes": 3195.3
+    }
+  ],
+  "statistics": {
+    "Area": {
+      "count": 25932.0,
+      "mean": 46.41,
+      "std": 27.01,
+      "min": 0.0,
+      "25%": 24.0,
+      "50%": 42.0,
+      "75%": 67.0,
+      "max": 100.0
+    },
+    "Item": {
+      "count": 25932.0,
+      "mean": 4.4,
+      "std": 2.64,
+      "min": 0.0,
+      "25%": 3.0,
+      "50%": 4.0,
+      "75%": 7.0,
+      "max": 9.0
+    },
+    "Year": {
+      "count": 25932.0,
+      "mean": 2001.56,
+      "std": 7.06,
+      "min": 1990.0,
+      "25%": 1995.0,
+      "50%": 2001.0,
+      "75%": 2008.0,
+      "max": 2013.0
+    },
+    "hg/ha_yield": {
+      "count": 25932.0,
+      "mean": 76978.13,
+      "std": 84647.61,
+      "min": 50.0,
+      "25%": 19996.0,
+      "50%": 39530.0,
+      "75%": 104168.0,
+      "max": 501412.0
+    },
+    "average_rain_fall_mm_per_year": {
+      "count": 25932.0,
+      "mean": 1146.84,
+      "std": 717.39,
+      "min": 51.0,
+      "25%": 593.0,
+      "50%": 1083.0,
+      "75%": 1668.0,
+      "max": 3240.0
+    },
+    "pesticides_tonnes": {
+      "count": 25932.0,
+      "mean": 34782.57,
+      "std": 57228.57,
+      "min": 0.04,
+      "25%": 1597.0,
+      "50%": 15373.0,
+      "75%": 45620.0,
+      "max": 367778.0
+    },
+    "avg_temp": {
+      "count": 25932.0,
+      "mean": 20.42,
+      "std": 6.44,
+      "min": 1.3,
+      "25%": 16.58,
+      "50%": 21.42,
+      "75%": 26.06,
+      "max": 30.65
+    }
+  },
+  "preview": [
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 1,
+      "crop_name": "Maize",
+      "year": 1990,
+      "hg_ha_yield": 36613,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 3,
+      "crop_name": "Potatoes",
+      "year": 1990,
+      "hg_ha_yield": 66667,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 4,
+      "crop_name": "Rice, paddy",
+      "year": 1990,
+      "hg_ha_yield": 23333,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 5,
+      "crop_name": "Sorghum",
+      "year": 1990,
+      "hg_ha_yield": 12500,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 6,
+      "crop_name": "Soybeans",
+      "year": 1990,
+      "hg_ha_yield": 7000,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 8,
+      "crop_name": "Wheat",
+      "year": 1990,
+      "hg_ha_yield": 30197,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 16.37
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 1,
+      "crop_name": "Maize",
+      "year": 1991,
+      "hg_ha_yield": 29068,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 15.36
+    },
+    {
+      "area_id": 0,
+      "area_label": "Albania",
+      "item_id": 3,
+      "crop_name": "Potatoes",
+      "year": 1991,
+      "hg_ha_yield": 77818,
+      "rainfall_mm": 1485.0,
+      "pesticides_tonnes": 121.0,
+      "avg_temp_c": 15.36
+    }
+  ]
+}

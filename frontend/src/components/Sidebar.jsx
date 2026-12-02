@@ -6,6 +6,7 @@ import {
   Sprout,
   CalendarCheck2,
   RotateCcw,
+  TrendingUp,
   History,
   Settings,
   Leaf,
@@ -24,6 +25,7 @@ export default function Sidebar({ isOpen, onClose }) {
     { to: '/crop-explorer', label: t('nav.cropExplorer'), icon: Sprout },
     { to: '/agri-tracker', label: t('nav.agriTracker'), icon: CalendarCheck2, badge: 'Track' },
     { to: '/rotation-planner', label: t('nav.rotationPlanner'), icon: RotateCcw },
+    { to: '/yield-prediction', label: t('nav.yieldPrediction') || (lang === 'ta' ? 'விளைச்சல் கணிப்பு' : 'Yield Prediction'), icon: TrendingUp, badge: 'ML' },
     { to: '/history', label: t('nav.history'), icon: History },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];

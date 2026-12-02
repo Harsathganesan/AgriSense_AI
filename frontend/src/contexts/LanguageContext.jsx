@@ -12,6 +12,7 @@ const translations = {
       cropExplorer: "Crop Explorer",
       agriTracker: "Agri Tracker",
       rotationPlanner: "Crop Rotation Planner",
+      yieldPrediction: "Yield Prediction",
       history: "History",
       settings: "Settings",
       logout: "Sign Out"
@@ -91,6 +92,7 @@ const translations = {
       cropExplorer: "பயிர் களஞ்சியம்",
       agriTracker: "பயிர் கண்காணிப்பாளர்",
       rotationPlanner: "பயிர் சுழற்சி திட்டம்",
+      yieldPrediction: "விளைச்சல் கணிப்பு",
       history: "முந்தைய பதிவுகள்",
       settings: "அமைப்புகள்",
       logout: "வெளியேறு"
