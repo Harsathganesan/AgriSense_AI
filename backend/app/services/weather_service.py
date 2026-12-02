@@ -410,3 +410,4 @@ class WeatherService:
                 "last_updated_utc": datetime.now(timezone.utc).isoformat(),
             },
         }
+

@@ -62,3 +62,4 @@ async def get_historical_weather(
     except Exception as e:
         logger.error(f"[Weather Route] Historical error: {e}")
         raise HTTPException(status_code=503, detail="Historical weather data is temporarily unavailable.")
+
