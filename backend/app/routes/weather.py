@@ -10,6 +10,8 @@ router = APIRouter(prefix="/weather", tags=["Live Weather & Smart Irrigation"])
 
 
 @router.get("")
+@router.get("/current")
+@router.get("/forecast")
 async def get_live_weather(
     latitude: float = Query(..., description="Farm latitude (-90 to 90)"),
     longitude: float = Query(..., description="Farm longitude (-180 to 180)"),
@@ -39,6 +41,7 @@ async def get_live_weather(
 
 
 @router.get("/historical")
+@router.get("/history")
 async def get_historical_weather(
     latitude: float = Query(..., description="Farm latitude (-90 to 90)"),
     longitude: float = Query(..., description="Farm longitude (-180 to 180)"),

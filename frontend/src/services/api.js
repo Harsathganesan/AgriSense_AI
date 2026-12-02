@@ -177,5 +177,18 @@ export const weatherApi = {
   },
 };
 
+export const cropTrackerApi = {
+  list: () => axios.get('/api/crop-tracker/list'),
+  start: (cropId, data) => axios.post(`/api/crop-tracker/${encodeURIComponent(cropId)}/start`, data),
+  getSchedule: (cropId) => axios.get(`/api/crop-tracker/${encodeURIComponent(cropId)}/schedule`),
+  completeTask: (cropId, taskId) => axios.patch(`/api/crop-tracker/${encodeURIComponent(cropId)}/task/${encodeURIComponent(taskId)}/complete`),
+  getSensors: (cropId) => axios.get(`/api/crop-tracker/${encodeURIComponent(cropId)}/sensors`),
+  sensorOverride: (cropId, data) => axios.post(`/api/crop-tracker/${encodeURIComponent(cropId)}/sensor-override`, data),
+  getRainfallEvents: (cropId) => axios.get(`/api/crop-tracker/${encodeURIComponent(cropId)}/rainfall-events`),
+  evaluateRainfall: (cropId, data = {}) => axios.post(`/api/crop-tracker/${encodeURIComponent(cropId)}/evaluate-rainfall`, data),
+  getScheduleHistory: (cropId) => axios.get(`/api/crop-tracker/${encodeURIComponent(cropId)}/schedule-history`),
+  updateSettings: (cropId, data) => axios.patch(`/api/crop-tracker/${encodeURIComponent(cropId)}/settings`, data),
+};
+
 
 

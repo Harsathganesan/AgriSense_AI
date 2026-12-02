@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
+import SmartCropTrackerPanel from '../components/SmartCropTrackerPanel';
 
 // Pre-configured agronomic crop lifecycles for Tamil Nadu districts
 const CROP_TEMPLATES = {
@@ -1021,6 +1022,17 @@ export default function AgriTrackerPage() {
           </div>
         </div>
       </div>
+
+      {/* 6. INTELLIGENT RAINFALL-BASED SCHEDULE, VIRTUAL IOT & VERSIONING */}
+      <SmartCropTrackerPanel
+        cropId={activeCrop.id || activeCrop.name}
+        cropName={activeCrop.name}
+        district={activeDistrict}
+        soilType={confirmedSoil}
+        acres={confirmedAcres}
+        totalDays={activeCrop.total_days}
+        lang={lang}
+      />
     </div>
   );
 }
