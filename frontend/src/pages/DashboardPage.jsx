@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MapContainer, TileLayer, Marker, Popup, GeoJSON, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, GeoJSON, useMap, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 import {
   Thermometer,
@@ -39,6 +39,8 @@ import { nasaApi, reportsApi, locationApi, analysisApi, districtApi } from '../s
 import StatCard from '../components/StatCard';
 import AlertBanner from '../components/AlertBanner';
 import SoilScoreGauge from '../components/SoilScoreGauge';
+import LiveWeatherSection from '../components/LiveWeatherSection';
+import { getCountries, getStates, getDistricts } from '../data/locationHierarchy';
 
 // District Reference Marker Icon
 const districtMarkerIcon = new L.Icon({
@@ -61,6 +63,18 @@ function MapDistrictController({ center, zoom, bounds }) {
       map.setView(center, zoom || 10, { animate: true });
     }
   }, [center, zoom, bounds, map]);
+  return null;
+}
+
+// Component to allow manual farm location selection by clicking on the map
+function MapClickHandler({ onMapClick }) {
+  useMapEvents({
+    click(e) {
+      if (onMapClick && e?.latlng) {
+        onMapClick(Number(e.latlng.lat.toFixed(4)), Number(e.latlng.lng.toFixed(4)));
+      }
+    }
+  });
   return null;
 }
 
@@ -125,8 +139,8 @@ export default function DashboardPage() {
   const navigate = useNavigate();
 
   // 1. Registered Location & Active District Synchronization across all modules
-  const registeredCountry = user?.registered_location?.country || user?.country || "India";
-  const registeredState = user?.registered_location?.state || user?.state || "Tamil Nadu";
+  const [registeredCountry, setRegisteredCountry] = useState(() => user?.registered_location?.country || user?.country || "India");
+  const [registeredState, setRegisteredState] = useState(() => user?.registered_location?.state || user?.state || "Tamil Nadu");
 
   const [activeDistrict, setActiveDistrict] = useState(() => {
     const userDist = user?.registered_location?.district || user?.district;
@@ -140,6 +154,30 @@ export default function DashboardPage() {
     } catch (e) {}
     return "Thanjavur";
   });
+
+  const handleCountryChange = (newCountry) => {
+    setRegisteredCountry(newCountry);
+    const states = getStates(newCountry);
+    const nextState = states[0] || '';
+    setRegisteredState(nextState);
+    const dists = getDistricts(newCountry, nextState);
+    if (dists[0]) setActiveDistrict(dists[0]);
+    setCustomCoords(null);
+  };
+
+  const handleStateChange = (newState) => {
+    setRegisteredState(newState);
+    const dists = getDistricts(registeredCountry, newState);
+    if (dists[0]) setActiveDistrict(dists[0]);
+    setCustomCoords(null);
+  };
+
+  const handleDistrictChange = (newDist) => {
+    setActiveDistrict(newDist);
+    setCustomCoords(null);
+    setLocationMsg('');
+    setLocationErr('');
+  };
 
   // Ensure active district dynamically synchronizes with the logged-in user's registered district
   useEffect(() => {
@@ -646,6 +684,37 @@ export default function DashboardPage() {
           </div>
         )}
 
+        {/* Country -> State -> District Manual Selection Bar */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <select
+            value={registeredCountry}
+            onChange={(e) => handleCountryChange(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:border-[#238636]"
+          >
+            {getCountries().map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+          <select
+            value={registeredState}
+            onChange={(e) => handleStateChange(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:border-[#238636]"
+          >
+            {getStates(registeredCountry).map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+          <select
+            value={activeDistrict}
+            onChange={(e) => handleDistrictChange(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-800 focus:outline-none focus:border-[#238636]"
+          >
+            {getDistricts(registeredCountry, registeredState).map((d) => (
+              <option key={d} value={d}>{d}</option>
+            ))}
+          </select>
+        </div>
+
         {/* District Map with Boundary */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           {/* Map Container (7 Cols) */}
@@ -660,6 +729,21 @@ export default function DashboardPage() {
                 center={customCoords ? [customCoords.lat, customCoords.lon] : (districtMeta?.center || [10.3833, 78.8000])}
                 zoom={customCoords ? 13 : (districtMeta?.recommended_zoom || 10)}
                 bounds={customCoords ? null : districtMeta?.bounding_box}
+              />
+              <MapClickHandler
+                onMapClick={async (lat, lon) => {
+                  setCustomCoords({ lat, lon });
+                  setLocationErr('');
+                  setLocationMsg(
+                    lang === 'ta'
+                      ? `வரைபடத்தில் தேர்ந்தெடுக்கப்பட்ட இடம்: ${lat}°N, ${lon}°E`
+                      : `Manual farm location selected: ${lat}°N, ${lon}°E`
+                  );
+                  try {
+                    const geoRes = await locationApi.reverseGeocode(lat, lon);
+                    if (geoRes.data?.district) setActiveDistrict(geoRes.data.district);
+                  } catch (_) {}
+                }}
               />
               <TileLayer
                 attribution='&copy; OpenStreetMap'
@@ -832,6 +916,17 @@ export default function DashboardPage() {
 
       {/* 4. Environmental Alerts Banner */}
       <AlertBanner alerts={alerts} />
+
+      {/* 4b. Live Open-Meteo Weather, Historical Rainfall & Smart Irrigation */}
+      <LiveWeatherSection
+        lat={customCoords?.lat ?? districtMeta?.center?.[0] ?? 10.3833}
+        lon={customCoords?.lon ?? districtMeta?.center?.[1] ?? 78.8000}
+        locationLabel={`${activeDistrict}, ${registeredState}`}
+        soilMoisturePct={locAnalysis?.soil_moisture_snapshot?.volumetric_moisture_pct ?? metrics.soil_moisture?.rootzone_volumetric_pct ?? metrics.smap_moisture_pct ?? null}
+        cropName={trackedCropData?.crop?.name || trackedCropData?.name || null}
+        cropDailyWaterMm={5.0}
+        lang={lang}
+      />
 
       {/* 5. Today's Weather Forecast & Advisory Card */}
       <div className="bg-gradient-to-br from-white via-sky-50/40 to-emerald-50/50 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-sky-200/90 shadow-sm relative overflow-hidden">

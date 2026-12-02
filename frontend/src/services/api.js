@@ -149,5 +149,33 @@ export const yieldApi = {
   predict: (data) => axios.post('/api/yield/predict', data),
 };
 
+export const weatherApi = {
+  getForecast: (lat, lon, opts = {}) => {
+    const params = new URLSearchParams({
+      latitude: String(lat),
+      longitude: String(lon),
+    });
+    if (opts.soilMoisturePct !== undefined && opts.soilMoisturePct !== null) {
+      params.append('soil_moisture_pct', String(opts.soilMoisturePct));
+    }
+    if (opts.cropName) {
+      params.append('crop_name', opts.cropName);
+    }
+    if (opts.cropDailyWaterMm) {
+      params.append('crop_daily_water_mm', String(opts.cropDailyWaterMm));
+    }
+    return axios.get(`/api/weather?${params.toString()}`);
+  },
+  getHistorical: (lat, lon, startDate, endDate) => {
+    const params = new URLSearchParams({
+      latitude: String(lat),
+      longitude: String(lon),
+    });
+    if (startDate) params.append('start_date', startDate);
+    if (endDate) params.append('end_date', endDate);
+    return axios.get(`/api/weather/historical?${params.toString()}`);
+  },
+};
+
 
 

@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import get_collection
 from app.services.auth_service import AuthService
-from app.routes import auth, farms, nasa, soil, crops, rotation, reports, history, location, analysis, district, yield_prediction
+from app.routes import auth, farms, nasa, soil, crops, rotation, reports, history, location, analysis, district, yield_prediction, weather
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -102,6 +102,7 @@ app.include_router(location.router, prefix=settings.API_PREFIX)
 app.include_router(analysis.router, prefix=settings.API_PREFIX)
 app.include_router(district.router, prefix=settings.API_PREFIX)
 app.include_router(yield_prediction.router, prefix=settings.API_PREFIX)
+app.include_router(weather.router, prefix=settings.API_PREFIX)
 
 # Also register without prefix so endpoints work whether requested as /api/crops or /crops
 app.include_router(auth.router)
@@ -116,6 +117,7 @@ app.include_router(location.router)
 app.include_router(analysis.router)
 app.include_router(district.router)
 app.include_router(yield_prediction.router)
+app.include_router(weather.router)
 
 @app.get("/")
 @app.get("/api")
