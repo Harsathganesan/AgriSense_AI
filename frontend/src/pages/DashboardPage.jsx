@@ -16,10 +16,12 @@ import {
   FileDown,
   RefreshCw,
   MapPin,
+  LocateFixed,
   Compass,
   CalendarCheck2,
   TrendingUp,
-  Building
+  Building,
+  X
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -182,10 +184,14 @@ export default function DashboardPage() {
     };
   }, [activeDistrict]);
 
-  // 2. District Boundary & GeoJSON Map State
+  // 2. District Boundary & GeoJSON Map State + Live GPS Location State
   const [districtMeta, setDistrictMeta] = useState(null);
   const [districtGeoJson, setDistrictGeoJson] = useState(null);
   const [loadingDistrictMap, setLoadingDistrictMap] = useState(true);
+  const [customCoords, setCustomCoords] = useState(null);
+  const [detectingLocation, setDetectingLocation] = useState(false);
+  const [locationMsg, setLocationMsg] = useState('');
+  const [locationErr, setLocationErr] = useState('');
 
   // 3. NASA & Agricultural Analysis State
   const [nasaSummary, setNasaSummary] = useState(null);
@@ -221,8 +227,8 @@ export default function DashboardPage() {
   // Location Analysis
   const fetchLocationAndAnalysis = async () => {
     try {
-      const lat = districtMeta?.center?.[0] || 10.3833;
-      const lon = districtMeta?.center?.[1] || 78.8000;
+      const lat = customCoords?.lat ?? districtMeta?.center?.[0] ?? 10.3833;
+      const lon = customCoords?.lon ?? districtMeta?.center?.[1] ?? 78.8000;
 
       const analysisRes = await analysisApi.getLocationBased(lat, lon);
       if (analysisRes.data) {
@@ -235,14 +241,14 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetchLocationAndAnalysis();
-  }, [districtMeta]);
+  }, [districtMeta, customCoords]);
 
   // Main Dashboard Data Fetching (Synchronized across all modules)
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const lat = districtMeta?.center?.[0] || 10.3833;
-      const lon = districtMeta?.center?.[1] || 78.8000;
+      const lat = customCoords?.lat ?? districtMeta?.center?.[0] ?? 10.3833;
+      const lon = customCoords?.lon ?? districtMeta?.center?.[1] ?? 78.8000;
 
       const [nasaRes, districtSoilRes, districtRotRes, districtEnvRes, districtCropsRes] = await Promise.all([
         nasaApi.getSummary(lat, lon).catch(() => ({ data: null })),
@@ -278,7 +284,66 @@ export default function DashboardPage() {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [districtMeta, activeDistrict]);
+  }, [districtMeta, activeDistrict, customCoords]);
+
+  // Access Device GPS Location (like My Farm)
+  const handleGetCurrentLocation = () => {
+    setLocationErr('');
+    setLocationMsg('');
+
+    if (!navigator.geolocation) {
+      setLocationErr(
+        lang === 'ta'
+          ? 'உங்கள் உலாவியில் GPS இருப்பிட வசதி இல்லை.'
+          : 'Geolocation is not supported by your browser.'
+      );
+      return;
+    }
+
+    setDetectingLocation(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lon = Number(pos.coords.longitude.toFixed(4));
+          setCustomCoords({ lat, lon });
+
+          try {
+            const geoRes = await locationApi.reverseGeocode(lat, lon);
+            const detectedDist = geoRes.data?.district;
+            if (detectedDist) {
+              setActiveDistrict(detectedDist);
+            }
+          } catch (_) {}
+
+          setLocationMsg(
+            lang === 'ta'
+              ? `உங்கள் தற்போதைய இருப்பிடம் பெறப்பட்டது: ${lat}°N, ${lon}°E`
+              : `Your location detected: ${lat}°N, ${lon}°E`
+          );
+        } finally {
+          setDetectingLocation(false);
+        }
+      },
+      (geoErr) => {
+        setDetectingLocation(false);
+        if (geoErr.code === geoErr.PERMISSION_DENIED) {
+          setLocationErr(
+            lang === 'ta'
+              ? 'இருப்பிட அனுமதி மறுக்கப்பட்டது! GPS Location-ஐ ஆன் செய்து அனுமதி வழங்கவும்.'
+              : 'Location permission denied! Enable GPS and allow browser location access.'
+          );
+        } else {
+          setLocationErr(
+            lang === 'ta'
+              ? 'தற்போதைய இருப்பிடத்தை பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
+              : 'Could not retrieve your location. Please try again.'
+          );
+        }
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  };
 
   const handleDownloadReport = async () => {
     try {
@@ -351,10 +416,16 @@ export default function DashboardPage() {
     }
   };
 
-  const metrics = districtEnv?.metrics || nasaSummary?.current_metrics || {};
+  const metrics = customCoords
+    ? (nasaSummary?.current_metrics || districtEnv?.metrics || {})
+    : (districtEnv?.metrics || nasaSummary?.current_metrics || {});
   const alerts = nasaSummary?.alerts || [];
-  const dailyHistory = districtEnv?.daily_history || nasaSummary?.daily_history || [];
-  const todayPrediction = districtEnv?.today_prediction || nasaSummary?.today_prediction || locAnalysis?.today_prediction || null;
+  const dailyHistory = customCoords
+    ? (nasaSummary?.daily_history || districtEnv?.daily_history || [])
+    : (districtEnv?.daily_history || nasaSummary?.daily_history || []);
+  const todayPrediction = customCoords
+    ? (nasaSummary?.today_prediction || locAnalysis?.today_prediction || districtEnv?.today_prediction || null)
+    : (districtEnv?.today_prediction || nasaSummary?.today_prediction || locAnalysis?.today_prediction || null);
 
   // Recommended Rotation Strategy from Rotation Planner Module
   const recStrategy = rotationData?.strategies?.find(
@@ -524,25 +595,71 @@ export default function DashboardPage() {
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
                   {registeredCountry}
                 </span>
+                {customCoords && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-mono font-bold">
+                    {customCoords.lat.toFixed(4)}°N, {customCoords.lon.toFixed(4)}°E
+                  </span>
+                )}
               </div>
             </div>
           </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={handleGetCurrentLocation}
+              disabled={detectingLocation}
+              className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-xs transition cursor-pointer disabled:opacity-60"
+            >
+              {detectingLocation ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <LocateFixed className="w-3.5 h-3.5" />
+              )}
+              <span>{detectingLocation ? (lang === 'ta' ? 'தேடுகிறது...' : 'Locating...') : (lang === 'ta' ? 'உங்கள் இருப்பிடம்' : 'Your Location')}</span>
+            </button>
+            {customCoords && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCustomCoords(null);
+                  setLocationMsg('');
+                  setLocationErr('');
+                }}
+                className="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition cursor-pointer"
+                title={lang === 'ta' ? 'மாவட்ட மையத்திற்கு மீட்டமை' : 'Reset to District Center'}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
+
+        {locationMsg && (
+          <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            {locationMsg}
+          </div>
+        )}
+        {locationErr && (
+          <div className="px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs font-bold text-rose-700">
+            {locationErr}
+          </div>
+        )}
 
         {/* District Map with Boundary */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           {/* Map Container (7 Cols) */}
           <div className="lg:col-span-7 h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 relative shadow-inner">
             <MapContainer
-              center={districtMeta?.center || [10.3833, 78.8000]}
-              zoom={districtMeta?.recommended_zoom || 10}
+              center={customCoords ? [customCoords.lat, customCoords.lon] : (districtMeta?.center || [10.3833, 78.8000])}
+              zoom={customCoords ? 13 : (districtMeta?.recommended_zoom || 10)}
               scrollWheelZoom={false}
               className="h-full w-full"
             >
               <MapDistrictController
-                center={districtMeta?.center || [10.3833, 78.8000]}
-                zoom={districtMeta?.recommended_zoom || 10}
-                bounds={districtMeta?.bounding_box}
+                center={customCoords ? [customCoords.lat, customCoords.lon] : (districtMeta?.center || [10.3833, 78.8000])}
+                zoom={customCoords ? 13 : (districtMeta?.recommended_zoom || 10)}
+                bounds={customCoords ? null : districtMeta?.bounding_box}
               />
               <TileLayer
                 attribution='&copy; OpenStreetMap'
@@ -565,13 +682,19 @@ export default function DashboardPage() {
                 />
               )}
 
-              {/* District Center Marker */}
-              {districtMeta?.center && (
-                <Marker position={districtMeta.center} icon={districtMarkerIcon}>
+              {/* Active GPS or District Center Marker */}
+              {(customCoords || districtMeta?.center) && (
+                <Marker position={customCoords ? [customCoords.lat, customCoords.lon] : districtMeta.center} icon={districtMarkerIcon}>
                   <Popup>
                     <div className="p-1 text-xs">
-                      <span className="font-extrabold text-slate-900 block">{activeDistrict}</span>
-                      <span className="text-[11px] text-slate-600 block">{registeredState}, {registeredCountry}</span>
+                      <span className="font-extrabold text-slate-900 block">
+                        {customCoords ? (lang === 'ta' ? 'உங்கள் இருப்பிடம்' : 'Your GPS Location') : activeDistrict}
+                      </span>
+                      <span className="text-[11px] text-slate-600 block">
+                        {customCoords
+                          ? `${customCoords.lat.toFixed(4)}°N, ${customCoords.lon.toFixed(4)}°E`
+                          : `${registeredState}, ${registeredCountry}`}
+                      </span>
                     </div>
                   </Popup>
                 </Marker>
