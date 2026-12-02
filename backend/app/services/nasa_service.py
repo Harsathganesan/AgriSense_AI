@@ -115,7 +115,7 @@ class NASAService:
         }
 
         try:
-            async with httpx.AsyncClient(timeout=2.5) as client:
+            async with httpx.AsyncClient(timeout=8.0) as client:
                 response = await client.get(cls.POWER_DAILY_URL, params=params)
                 if response.status_code == 200:
                     data = response.json()

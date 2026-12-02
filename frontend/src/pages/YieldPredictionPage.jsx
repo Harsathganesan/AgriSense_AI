@@ -82,18 +82,25 @@ export default function YieldPredictionPage() {
   const handleSyncNasaWeather = async () => {
     try {
       setSyncingNasa(true);
+      setError(null);
       const res = await districtApi.getEnvironment(activeDistrict, activeState, activeCountry);
       const metrics = res.data?.metrics || {};
-      if (metrics.avg_temp_c) {
-        setAvgTemp(Number(Number(metrics.avg_temp_c).toFixed(1)));
+      const todayPred = res.data?.today_prediction || {};
+      const tempVal = todayPred.temp_mean ?? metrics.temperature?.current_c ?? metrics.avg_temp_c;
+      if (tempVal !== undefined && tempVal !== null) {
+        setAvgTemp(Number(Number(tempVal).toFixed(1)));
       }
-      if (metrics.precipitation_30d_mm) {
-        // Estimate annual rainfall from district baseline or 30d scaled
-        const estAnnual = Math.round(Number(metrics.precipitation_30d_mm) * 12);
-        if (estAnnual > 200) setRainfall(estAnnual);
+      const rain30d = metrics.rainfall?.recent_30d_mm ?? metrics.precipitation_30d_mm;
+      const annualHist = metrics.rainfall?.historical_baseline_30d_mm
+        ? Number(metrics.rainfall.historical_baseline_30d_mm) * 12
+        : null;
+      if (rain30d !== undefined && rain30d !== null) {
+        const estAnnual = Math.round(Number(rain30d) * 12);
+        setRainfall(estAnnual > 200 ? estAnnual : Math.round(annualHist || 950));
       }
     } catch (err) {
       console.warn('NASA weather sync note:', err);
+      setError(isTamil ? 'நாசா வானிலை தரவைப் பெற முடியவில்லை.' : 'Could not fetch live NASA weather data.');
     } finally {
       setSyncingNasa(false);
     }
