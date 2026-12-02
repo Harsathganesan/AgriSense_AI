@@ -172,6 +172,7 @@ class NASAService:
                             "temp_max": t_max,
                             "temp_min": t_min,
                             "precipitation_mm": round(p_val, 1),
+                            # pyrefly: ignore[unnecessary-type-conversion]
                             "rain_probability_pct": int(min(90, max(10, 60 if p_val > 2.0 else (30 if p_val > 0 else 10)))),
                             "relative_humidity_pct": rh_val,
                             "solar_radiation_mj": solar_val,
@@ -293,9 +294,11 @@ class NASAService:
             else:
                 pred_rain = round(abs(math.sin((doy + step) * 2.5)) * 3.5, 1) if ((step + doy) % 6 == 0) else 0.0
 
+            # pyrefly: ignore[unnecessary-type-conversion]
             rain_prob_pct = int(min(90, max(15, 65 if pred_rain > 3.0 else (40 if pred_rain > 0 else 15))))
             pred_rh = round(min(95.0, max(45.0, (recent_rh_avg * 0.55 + (80.0 if is_monsoon else 64.0) * 0.45) + (6.0 if pred_rain > 0 else -1.5))), 1)
             pred_solar = round(max(10.0, min(25.0, (recent_solar_avg * 0.55 + (16.5 if is_monsoon else 20.5) * 0.45) - (3.5 if pred_rain > 0 else 0.0))), 2)
+            # pyrefly: ignore[unnecessary-type-conversion]
             conf_score = max(72, int(96 - (step * 4)))
 
             daily_records.append({
@@ -397,6 +400,7 @@ class NASAService:
 
             solar = 16.5 if is_monsoon else (22.5 if is_summer else 19.0)
             solar = round(solar + math.cos(i) * 1.8, 2)
+            # pyrefly: ignore[unnecessary-type-conversion]
             rain_prob_pct = int(min(90, max(15, 65 if p_val > 3.0 else (40 if p_val > 0 else 15))))
 
             daily_records.append({
@@ -416,8 +420,11 @@ class NASAService:
 
         today_rec = daily_records[-1]
         p_rain = today_rec.get("precipitation_mm", 0.0)
+        # pyrefly: ignore[unsupported-operation]
         p_prob = today_rec.get("rain_probability_pct", 55 if p_rain > 2.0 else (30 if p_rain > 0 else 15))
+        # pyrefly: ignore[unsupported-operation]
         cond_en = "Monsoon Showers" if p_rain > 5.0 else ("Light Rain / Drizzle" if p_rain > 0 else ("Partly Cloudy" if today_rec["relative_humidity_pct"] > 70 else "Sunny & Clear"))
+        # pyrefly: ignore[unsupported-operation]
         cond_ta = "பருவமழைப் பொழிவு" if p_rain > 5.0 else ("லேசான தூறல்" if p_rain > 0 else ("பகுதி மேகமூட்டம்" if today_rec["relative_humidity_pct"] > 70 else "தெளிவான வானிலை"))
 
         today_prediction = {
