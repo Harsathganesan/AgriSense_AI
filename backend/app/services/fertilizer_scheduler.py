@@ -37,6 +37,7 @@ class FertilizerScheduler:
 
             cur_date_str = t.get("current_scheduled_date")
             try:
+                assert cur_date_str is not None
                 cur_dt = datetime.strptime(cur_date_str, "%Y-%m-%d").date()
             except Exception:
                 updated_tasks.append(t)
@@ -121,3 +122,4 @@ class FertilizerScheduler:
             "tasks": updated_tasks,
             "adjustments": affected_adjustments,
         }
+

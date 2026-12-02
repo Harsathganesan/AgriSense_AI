@@ -119,3 +119,4 @@ class VirtualSensorEngine:
         col = get_collection(cls.COLLECTION)
         col.insert_one(reading)
         return reading
+

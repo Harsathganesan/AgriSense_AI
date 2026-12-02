@@ -369,3 +369,4 @@ async def update_tracker_settings(
             {"$set": updates},
         )
     return {"updated": updates}
+

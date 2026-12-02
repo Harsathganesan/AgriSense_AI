@@ -155,3 +155,4 @@ def simulate_soil_water_balance(
         "is_sufficient_for_crop": final_moisture_pct >= optimal_min,
         "moisture_deficit_mm": round(max(0.0, ((optimal_min - final_moisture_pct) / 100.0) * root_depth_mm), 1),
     }
+

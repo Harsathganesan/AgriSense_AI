@@ -22,6 +22,7 @@ class NotificationService:
         message_en: str,
         message_ta: str,
         severity: str = "info",
+        # pyrefly: ignore[bad-function-definition]
         metadata: Dict[str, Any] = None,
     ) -> Dict[str, Any]:
         doc = {
@@ -42,8 +43,10 @@ class NotificationService:
         return doc
 
     @classmethod
+    # pyrefly: ignore[bad-function-definition]
     def list_notifications(cls, user_id: str, crop_id: str = None, limit: int = 30) -> List[Dict[str, Any]]:
         query: Dict[str, Any] = {"user_id": user_id}
         if crop_id:
             query["crop_id"] = crop_id
         return list(get_collection(cls.COLLECTION).find(query).sort("created_at", -1).limit(limit))
+

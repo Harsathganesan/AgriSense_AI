@@ -252,3 +252,4 @@ class RainfallMonitor:
             "fertilizer_adjustments": fert_adj,
             "schedule_version": next_version,
         }
+
