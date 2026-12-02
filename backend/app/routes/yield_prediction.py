@@ -36,3 +36,4 @@ async def predict_crop_yield(req: YieldPredictRequest):
         raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Yield prediction failed: {e}")
+

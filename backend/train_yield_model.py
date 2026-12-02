@@ -81,6 +81,7 @@ def main():
     print(f"Loading dataset from: {source_path}")
     df_raw = pd.read_csv(source_path)
 
+    # pyrefly: ignore[unnecessary-type-conversion]
     raw_rows = int(df_raw.shape[0])
     missing_before = int(df_raw.isnull().sum().sum())
     duplicates_count = int(df_raw.duplicated().sum())
@@ -183,21 +184,27 @@ def main():
             "item_id": item_id,
             "crop_name": crop_name,
             "crop_tamil": CROP_TAMIL_LABELS.get(crop_name, crop_name),
-            "records": int(len(sub)),
+            "records": len(sub),
+            # pyrefly: ignore[bad-argument-type]
             "avg_yield_hg_ha": round(float(sub["hg/ha_yield"].mean()), 2),
+            # pyrefly: ignore[bad-argument-type]
             "india_avg_yield_hg_ha": round(float(india_sub["hg/ha_yield"].mean()), 2) if len(india_sub) > 0 else None,
+            # pyrefly: ignore[bad-argument-type]
             "avg_rainfall_mm": round(float(sub["average_rain_fall_mm_per_year"].mean()), 1),
+            # pyrefly: ignore[bad-argument-type]
             "avg_temp_c": round(float(sub["avg_temp"].mean()), 1),
         })
 
     # Area options
     areas = []
+    # pyrefly: ignore[not-callable]
     for area_id in sorted(df["Area"].unique().tolist()):
         area_sub = df[df["Area"] == area_id]
         label = HIGHLIGHTED_AREAS.get(area_id, f"Region #{area_id}")
         areas.append({
             "area_id": int(area_id),
             "label": label,
+            # pyrefly: ignore[unnecessary-type-conversion]
             "records": int(len(area_sub)),
             "avg_rainfall_mm": round(float(area_sub["average_rain_fall_mm_per_year"].mean()), 1),
             "avg_temp_c": round(float(area_sub["avg_temp"].mean()), 1),
@@ -228,20 +235,27 @@ def main():
         "pesticides_tonnes": 25000.0,
         "avg_temp": 27.5,
     }])
+    assert best_model is not None
     ex_pred = float(best_model.predict(ex_input)[0])
     print(f"Example Prediction (India, Rice paddy, 2014, 1200mm, 25000t, 27.5C): {ex_pred:.2f} hg/ha ({ex_pred/10:.2f} kg/ha, {ex_pred/10000:.2f} t/ha)")
 
     analytics = {
         "dataset_info": {
             "raw_rows": raw_rows,
+            # pyrefly: ignore[unnecessary-type-conversion]
             "clean_rows": int(df.shape[0]),
             "duplicates_removed": duplicates_count,
+            # pyrefly: ignore[unnecessary-type-conversion]
             "columns": int(df.shape[1]),
             "missing_values": int(df.isnull().sum().sum()),
             "missing_before": missing_before,
+            # pyrefly: ignore[bad-argument-type]
             "year_min": int(df["Year"].min()),
+            # pyrefly: ignore[bad-argument-type]
             "year_max": int(df["Year"].max()),
+            # pyrefly: ignore[bad-argument-type]
             "areas_count": int(df["Area"].nunique()),
+            # pyrefly: ignore[bad-argument-type]
             "crops_count": int(df["Item"].nunique()),
         },
         "best_model": {
@@ -264,3 +278,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

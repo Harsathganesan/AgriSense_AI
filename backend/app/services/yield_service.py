@@ -129,3 +129,4 @@ class YieldPredictionService:
 
 
 yield_service = YieldPredictionService()
+

@@ -548,3 +548,4 @@ export default function YieldPredictionPage() {
     </div>
   );
 }
+
