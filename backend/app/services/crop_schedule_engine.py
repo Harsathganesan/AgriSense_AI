@@ -135,6 +135,7 @@ def resolve_crop_template(crop_name: str, custom_days: Optional[int] = None) -> 
     elif "black" in name_l or "urad" in name_l or "gram" in name_l or "உளுந்து" in name_l:
         tpl = dict(CROP_LIFECYCLE_CATALOG["blackgram"])
     else:
+        # pyrefly: ignore[unnecessary-type-conversion]
         total_days = int(custom_days or (150 if "cotton" in name_l else (95 if "millet" in name_l or "ragi" in name_l else 100)))
         tpl = {
             "crop_key": name_l.replace(" ", "_") or "field_crop",

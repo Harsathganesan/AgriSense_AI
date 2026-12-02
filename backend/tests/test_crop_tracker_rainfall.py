@@ -71,9 +71,11 @@ class TestCropTrackerRainfallSystem(unittest.TestCase):
 
     def test_03_rainfall_25mm_triggers_and_updates_moisture(self):
         self._start("c_test3")
+        # pyrefly: ignore[unsupported-operation]
         before = VirtualSensorEngine.get_latest_reading("c_test3", "test_farmer_a")["soil_moisture_pct"]
         res = asyncio.run(evaluate_tracker_rainfall("c_test3", EvaluateRainfallRequest(rainfall_mm=25.0, event_date=self.today), self.user_a))
         self.assertTrue(res["triggered"])
+        # pyrefly: ignore[bad-index]
         after = res["sensor_reading"]["soil_moisture_pct"]
         self.assertGreater(after, before)
 
@@ -83,6 +85,7 @@ class TestCropTrackerRainfallSystem(unittest.TestCase):
         self._start("c_test4", plant_date=p_date)
         res = asyncio.run(evaluate_tracker_rainfall("c_test4", EvaluateRainfallRequest(rainfall_mm=35.0, event_date=self.today), self.user_a))
         self.assertTrue(res["triggered"])
+        # pyrefly: ignore[bad-index, not-iterable]
         postponed = [a for a in res["irrigation_adjustments"] if a["action"] == "postponed"]
         self.assertTrue(len(postponed) >= 1)
 
@@ -93,6 +96,7 @@ class TestCropTrackerRainfallSystem(unittest.TestCase):
         asyncio.run(override_tracker_sensor("c_test5", SensorOverrideRequest(soil_moisture_pct=8.0), self.user_a))
         res = asyncio.run(evaluate_tracker_rainfall("c_test5", EvaluateRainfallRequest(rainfall_mm=25.0, event_date=self.today), self.user_a))
         self.assertTrue(res["triggered"])
+        # pyrefly: ignore[bad-index, not-iterable]
         retained = [a for a in res["irrigation_adjustments"] if a["action"] == "retained_adjusted"]
         self.assertTrue(len(retained) >= 1)
 
@@ -102,6 +106,7 @@ class TestCropTrackerRainfallSystem(unittest.TestCase):
         self._start("c_test6", plant_date=p_date)
         res = asyncio.run(evaluate_tracker_rainfall("c_test6", EvaluateRainfallRequest(rainfall_mm=35.0, event_date=self.today), self.user_a))
         self.assertTrue(res["triggered"])
+        # pyrefly: ignore[bad-index, not-iterable]
         postponed_fert = [f for f in res["fertilizer_adjustments"] if f["action"] == "postponed"]
         self.assertTrue(len(postponed_fert) >= 1)
 
