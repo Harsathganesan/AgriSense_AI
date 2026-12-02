@@ -35,7 +35,7 @@ import {
 } from 'recharts';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
-import { nasaApi, reportsApi, locationApi, analysisApi, districtApi } from '../services/api';
+import { nasaApi, reportsApi, locationApi, analysisApi, districtApi, weatherApi } from '../services/api';
 import StatCard from '../components/StatCard';
 import AlertBanner from '../components/AlertBanner';
 import SoilScoreGauge from '../components/SoilScoreGauge';
@@ -238,6 +238,9 @@ export default function DashboardPage() {
   const [rotationData, setRotationData] = useState(null);
   const [districtCrops, setDistrictCrops] = useState([]);
   const [locAnalysis, setLocAnalysis] = useState(null);
+  const [liveWeather, setLiveWeather] = useState(null);
+  const [loadingLiveWeather, setLoadingLiveWeather] = useState(false);
+  const [liveWeatherError, setLiveWeatherError] = useState('');
   const [loading, setLoading] = useState(true);
   const [downloadingReport, setDownloadingReport] = useState(false);
 
@@ -281,21 +284,47 @@ export default function DashboardPage() {
     fetchLocationAndAnalysis();
   }, [districtMeta, customCoords]);
 
+  const fetchLiveWeatherOnly = async () => {
+    const lat = customCoords?.lat ?? districtMeta?.center?.[0] ?? 10.3833;
+    const lon = customCoords?.lon ?? districtMeta?.center?.[1] ?? 78.8000;
+    try {
+      setLoadingLiveWeather(true);
+      setLiveWeatherError('');
+      const res = await weatherApi.getForecast(lat, lon, {
+        cropName: trackedCropData?.crop?.name || trackedCropData?.name || null
+      });
+      setLiveWeather(res.data);
+    } catch (err) {
+      setLiveWeatherError(err.response?.data?.detail || 'Unable to fetch live Open-Meteo weather data.');
+    } finally {
+      setLoadingLiveWeather(false);
+    }
+  };
+
   // Main Dashboard Data Fetching (Synchronized across all modules)
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
+      setLoadingLiveWeather(true);
+      setLiveWeatherError('');
       const lat = customCoords?.lat ?? districtMeta?.center?.[0] ?? 10.3833;
       const lon = customCoords?.lon ?? districtMeta?.center?.[1] ?? 78.8000;
 
-      const [nasaRes, districtSoilRes, districtRotRes, districtEnvRes, districtCropsRes] = await Promise.all([
+      const [nasaRes, districtSoilRes, districtRotRes, districtEnvRes, districtCropsRes, weatherRes] = await Promise.all([
         nasaApi.getSummary(lat, lon).catch(() => ({ data: null })),
         districtApi.getSoilHealth(activeDistrict, registeredState, registeredCountry).catch(() => ({ data: null })),
         districtApi.getRotation(activeDistrict, registeredState, registeredCountry).catch(() => ({ data: null })),
         districtApi.getEnvironment(activeDistrict, registeredState, registeredCountry).catch(() => ({ data: null })),
-        districtApi.getCrops(activeDistrict, 'All', '', registeredState, registeredCountry).catch(() => ({ data: null }))
+        districtApi.getCrops(activeDistrict, 'All', '', registeredState, registeredCountry).catch(() => ({ data: null })),
+        weatherApi.getForecast(lat, lon, {
+          cropName: trackedCropData?.crop?.name || trackedCropData?.name || null
+        }).catch((err) => {
+          setLiveWeatherError(err.response?.data?.detail || 'Unable to fetch live Open-Meteo weather data.');
+          return { data: null };
+        })
       ]);
 
+      if (weatherRes?.data) setLiveWeather(weatherRes.data);
       if (nasaRes?.data) setNasaSummary(nasaRes.data);
       if (districtEnvRes?.data) setDistrictEnv(districtEnvRes.data);
       if (districtSoilRes?.data) {
@@ -317,6 +346,7 @@ export default function DashboardPage() {
       console.error("Dashboard data load error:", err);
     } finally {
       setLoading(false);
+      setLoadingLiveWeather(false);
     }
   };
 
@@ -461,9 +491,30 @@ export default function DashboardPage() {
   const dailyHistory = customCoords
     ? (nasaSummary?.daily_history || districtEnv?.daily_history || [])
     : (districtEnv?.daily_history || nasaSummary?.daily_history || []);
-  const todayPrediction = customCoords
+  const baseTodayPrediction = customCoords
     ? (nasaSummary?.today_prediction || locAnalysis?.today_prediction || districtEnv?.today_prediction || null)
     : (districtEnv?.today_prediction || nasaSummary?.today_prediction || locAnalysis?.today_prediction || null);
+
+  // Merge Open-Meteo live today's rainfall & weather when location is tracked/loaded
+  const liveTodayDaily = liveWeather?.daily_7d?.[0];
+  const liveCurrent = liveWeather?.current;
+  const todayPrediction = liveWeather
+    ? {
+        ...(baseTodayPrediction || {}),
+        date: liveTodayDaily?.date || baseTodayPrediction?.date || new Date().toISOString().slice(0, 10),
+        temp_mean: liveCurrent?.temperature_c ?? baseTodayPrediction?.temp_mean,
+        temp_max: liveTodayDaily?.temp_max_c ?? baseTodayPrediction?.temp_max,
+        temp_min: liveTodayDaily?.temp_min_c ?? baseTodayPrediction?.temp_min,
+        precipitation_mm: liveTodayDaily?.total_rainfall_mm ?? liveCurrent?.precipitation_mm ?? baseTodayPrediction?.precipitation_mm ?? 0.0,
+        rain_probability_pct: liveTodayDaily?.max_rain_probability_pct ?? liveWeather?.next_24h_summary?.max_rain_probability_pct ?? baseTodayPrediction?.rain_probability_pct ?? 0,
+        relative_humidity_pct: liveCurrent?.relative_humidity_pct ?? baseTodayPrediction?.relative_humidity_pct,
+        condition_en: liveCurrent?.condition_en || baseTodayPrediction?.condition_en,
+        condition_ta: liveCurrent?.condition_ta || baseTodayPrediction?.condition_ta,
+        advisory_en: liveWeather?.irrigation_recommendation?.reason_en || baseTodayPrediction?.advisory_en,
+        advisory_ta: liveWeather?.irrigation_recommendation?.reason_ta || baseTodayPrediction?.advisory_ta,
+        source: 'Open-Meteo Live Weather + NASA POWER'
+      }
+    : baseTodayPrediction;
 
   // Recommended Rotation Strategy from Rotation Planner Module
   const recStrategy = rotationData?.strategies?.find(
@@ -926,6 +977,10 @@ export default function DashboardPage() {
         cropName={trackedCropData?.crop?.name || trackedCropData?.name || null}
         cropDailyWaterMm={5.0}
         lang={lang}
+        externalForecast={liveWeather}
+        externalLoading={loadingLiveWeather}
+        externalError={liveWeatherError}
+        onRefreshForecast={fetchLiveWeatherOnly}
       />
 
       {/* 5. Today's Weather Forecast & Advisory Card */}

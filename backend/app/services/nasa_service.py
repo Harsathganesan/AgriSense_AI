@@ -138,8 +138,12 @@ class NASAService:
                     last_valid_solar = 18.5
 
                     for date_str in sorted(t2m.keys()):
-                        # Check NASA POWER -999 missing value sentinel
+                        # Skip NASA POWER -999 missing value sentinel days
                         raw_t = float(t2m.get(date_str, -999.0))
+                        raw_p = float(precip.get(date_str, -999.0))
+                        if raw_t <= -50.0 and raw_p < 0.0:
+                            continue
+
                         t_mean = round(raw_t, 1) if raw_t > -50.0 else last_valid_temp
                         if raw_t > -50.0:
                             last_valid_temp = t_mean
@@ -160,7 +164,6 @@ class NASAService:
                         if raw_solar >= 0.0:
                             last_valid_solar = solar_val
 
-                        raw_p = float(precip.get(date_str, 0.0))
                         p_val = max(0.0, raw_p) if (raw_p >= 0.0 and raw_p < 500.0) else 0.0
 
                         daily_records.append({

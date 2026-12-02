@@ -41,38 +41,49 @@ export default function LiveWeatherSection({
   soilMoisturePct,
   cropName,
   cropDailyWaterMm = 5.0,
-  lang = 'en'
+  lang = 'en',
+  externalForecast = null,
+  externalLoading = false,
+  externalError = '',
+  onRefreshForecast = null
 }) {
   const isTamil = lang === 'ta';
   const defaults = formatDefaultDates();
 
-  const [forecastData, setForecastData] = useState(null);
+  const [internalForecast, setInternalForecast] = useState(null);
   const [historyData, setHistoryData] = useState(null);
-  const [loadingForecast, setLoadingForecast] = useState(false);
+  const [internalLoading, setInternalLoading] = useState(false);
   const [loadingHistory, setLoadingHistory] = useState(false);
-  const [forecastError, setForecastError] = useState('');
+  const [internalError, setInternalError] = useState('');
   const [historyError, setHistoryError] = useState('');
   const [startDate, setStartDate] = useState(defaults.start);
   const [endDate, setEndDate] = useState(defaults.end);
 
+  const forecastData = externalForecast || internalForecast;
+  const loadingForecast = onRefreshForecast ? externalLoading : internalLoading;
+  const forecastError = onRefreshForecast ? externalError : internalError;
+
   const fetchForecast = async () => {
+    if (onRefreshForecast) {
+      return onRefreshForecast();
+    }
     if (lat === undefined || lon === undefined || lat === null || lon === null) return;
     try {
-      setLoadingForecast(true);
-      setForecastError('');
+      setInternalLoading(true);
+      setInternalError('');
       const res = await weatherApi.getForecast(lat, lon, {
         soilMoisturePct,
         cropName,
         cropDailyWaterMm
       });
-      setForecastData(res.data);
+      setInternalForecast(res.data);
     } catch (err) {
-      setForecastError(
+      setInternalError(
         err.response?.data?.detail ||
           (isTamil ? 'நேரலை வானிலை தரவைப் பெற முடியவில்லை.' : 'Unable to fetch live Open-Meteo weather data.')
       );
     } finally {
-      setLoadingForecast(false);
+      setInternalLoading(false);
     }
   };
 
@@ -94,7 +105,9 @@ export default function LiveWeatherSection({
   };
 
   useEffect(() => {
-    fetchForecast();
+    if (!onRefreshForecast) {
+      fetchForecast();
+    }
     fetchHistorical(startDate, endDate);
   }, [lat, lon, cropName, soilMoisturePct]);
 
